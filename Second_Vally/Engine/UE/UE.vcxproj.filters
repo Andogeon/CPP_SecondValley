@@ -136,6 +136,9 @@
     <Filter Include="SystemHeader">
       <UniqueIdentifier>{BE9A3F9D-08FD-5520-B2E1-3FBECE9702BA}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Entity\Resources\Animation">
+      <UniqueIdentifier>{ad09619b-3ee4-41d3-9ef7-30bbfaeb2f95}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="LaunchEngineLoop.h">
@@ -357,6 +360,12 @@
     <ClInclude Include="Engine.h">
       <Filter>Entity\Engine</Filter>
     </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>Entity\Resources\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Animator.h">
+      <Filter>Entity\Resources\Animation</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LaunchEngineLoop.cpp">
@@ -439,6 +448,12 @@
     </ClCompile>
     <ClCompile Include="Engine.cpp">
       <Filter>Entity\Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>Entity\Resources\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Animator.cpp">
+      <Filter>Entity\Resources\Animation</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
