@@ -193,5 +193,4 @@
   </ImportGroup>
   <Target Name="StageEngineRuntime" AfterTargets="Build">
     <Copy SourceFiles="$(SolutionDir)Engine\Binaries\Win64\$(Configuration)\UE.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
-  </Target>
-</Project>
+  </Target></Project>

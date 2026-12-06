@@ -105,6 +105,7 @@ enum class EKey : uint16_t
 	MouseY,
 	MouseWheelAxis,
 
+	NumpadEnter,
 	Count
 };
 
@@ -131,6 +132,7 @@ public:
 	bool IsKeyReleased(EKey _Key) const;
 
 	EKeyState GetKeyState(EKey _Key) const;
+	void HandleKeyMessage(UINT _Message, WPARAM _Key, LPARAM _Data);
 	bool GetMousePosition(FVector2D& _Position) const;
 
 private:
@@ -141,4 +143,6 @@ private:
 	std::array<FKeyStateData, KeyCount> __KeyStates = {};
 	FVector2D __MousePosition = {};
 	bool __bMousePositionValid = false;
+	bool __EnterDown = false;
+	bool __NumpadEnterDown = false;
 };

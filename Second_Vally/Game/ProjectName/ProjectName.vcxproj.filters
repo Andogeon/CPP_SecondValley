@@ -1,41 +1,39 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="DllMain">
-      <UniqueIdentifier>{33fcc47e-aa38-495b-a838-8a2e53b7df84}</UniqueIdentifier>
+    <Filter Include="ProjectSetting">
+      <UniqueIdentifier>{4d63b0d0-780d-49d9-9c98-01d6cc51f3bf}</UniqueIdentifier>
     </Filter>
-    <Filter Include="DllMain\Pch">
-      <UniqueIdentifier>{92a39de7-c8b2-4c62-a4e9-492081a9b3e8}</UniqueIdentifier>
+    <Filter Include="DllMain">
+      <UniqueIdentifier>{218e635e-918f-452f-bf4e-c2ead1f5ab45}</UniqueIdentifier>
     </Filter>
     <Filter Include="DllMain\Etc">
-      <UniqueIdentifier>{520eeb8c-259d-4b68-952c-1c4162efe337}</UniqueIdentifier>
+      <UniqueIdentifier>{2157fcb3-51d5-486b-aa86-7b6ac913b67d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Actor">
-      <UniqueIdentifier>{6DDE3909-5714-58AC-B622-82DAACE739F2}</UniqueIdentifier>
+    <Filter Include="DllMain\Pch">
+      <UniqueIdentifier>{eaab47f8-7670-47d1-b41b-3a904e429904}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource">
-      <UniqueIdentifier>{da14b237-642b-48b0-b3ef-c2fdc17db282}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Resource\Materials">
-      <UniqueIdentifier>{F77CA487-1FD8-4EE0-9F76-6D239433C680}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Resource\Texture">
-      <UniqueIdentifier>{993B4C2E-CB23-43D0-81B3-35EAC9BF0D2A}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Resource\Texture\BMP">
-      <UniqueIdentifier>{DCFB617B-B8E5-48C3-BFB8-DF5D19C3335D}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Resource\Texture\PNG">
-      <UniqueIdentifier>{90ED3658-2A45-4DF7-8EF7-E334BC40BDD4}</UniqueIdentifier>
+      <UniqueIdentifier>{a048089a-85e8-43fd-ad35-63c9f0c18b4b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource\Content">
       <UniqueIdentifier>{2A16A01F-D64C-5304-BCA4-4AA6083C6297}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ProjectSetting">
-      <UniqueIdentifier>{5135ebac-a3a2-41a8-a279-f71fc9114221}</UniqueIdentifier>
+    <Filter Include="Resource\Materials">
+      <UniqueIdentifier>{F77CA487-1FD8-4EE0-9F76-6D239433C680}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Actor\Player">
+    <Filter Include="Resource\Animation" />
+    <Filter Include="SecondVally">
+      <UniqueIdentifier>{2350a387-c40d-4fa5-b0fa-5b7992d580de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor">
+      <UniqueIdentifier>{6DDE3909-5714-58AC-B622-82DAACE739F2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player">
       <UniqueIdentifier>{772DCDF1-4913-5AB4-BDE1-D3782A7DE522}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource\Texture">
+      <UniqueIdentifier>{90a74000-f2ca-4942-90ae-c5cd41be8d3b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -43,7 +41,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Player.h">
-      <Filter>Actor\Player</Filter>
+      <Filter>SecondVally\Actor\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="ProjectName.h">
+      <Filter>ProjectSetting</Filter>
     </ClInclude>
     <ClInclude Include="pch.h">
       <Filter>DllMain\Pch</Filter>
@@ -51,25 +52,22 @@
     <ClInclude Include="framework.h">
       <Filter>DllMain\Etc</Filter>
     </ClInclude>
-    <ClInclude Include="ProjectName.h">
-      <Filter>ProjectSetting</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Player.cpp">
-      <Filter>Actor\Player</Filter>
+      <Filter>SecondVally\Actor\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="ProjectName.cpp">
+      <Filter>ProjectSetting</Filter>
+    </ClCompile>
+    <ClCompile Include="ProjectModule.cpp">
+      <Filter>ProjectSetting</Filter>
     </ClCompile>
     <ClCompile Include="dllmain.cpp">
       <Filter>DllMain</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>DllMain\Pch</Filter>
-    </ClCompile>
-    <ClCompile Include="ProjectModule.cpp">
-      <Filter>ProjectSetting</Filter>
-    </ClCompile>
-    <ClCompile Include="ProjectName.cpp">
-      <Filter>ProjectSetting</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -84,38 +82,40 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Content\Materials\Enemy.material">
-      <Filter>Resource\Materials</Filter>
-    </None>
     <None Include="Content\Materials\Player.material">
       <Filter>Resource\Materials</Filter>
     </None>
-    <None Include="Content\Materials\StageBoss.material">
-      <Filter>Resource\Materials</Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Content\Num\Characters\Farmer\farmer_base_bald.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\BMP\Bullet.bmp">
-      <Filter>Resource\Texture\BMP</Filter>
+    <None Include="Content\Num\Characters\Farmer\skinColors.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\BMP\Enemy.bmp">
-      <Filter>Resource\Texture\BMP</Filter>
+    <None Include="Content\Num\Characters\Farmer\shirts.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\BMP\Player.bmp">
-      <Filter>Resource\Texture\BMP</Filter>
+    <None Include="Content\Num\Characters\Farmer\pants.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\BMP\StageBoss.bmp">
-      <Filter>Resource\Texture\BMP</Filter>
+    <None Include="Content\Num\Characters\Farmer\hairstyles.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\Bullet.png">
-      <Filter>Resource\Texture\PNG</Filter>
+    <None Include="Content\Num\Characters\Farmer\hats.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\Enemy.png">
-      <Filter>Resource\Texture\PNG</Filter>
+    <None Include="Content\Num\Characters\Abigail.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\Player.png">
-      <Filter>Resource\Texture\PNG</Filter>
+    <None Include="Content\Num\Characters\Sam.png">
+      <Filter>Resource\Animation</Filter>
     </None>
-    <None Include="Content\Texture\StageBoss.png">
-      <Filter>Resource\Texture\PNG</Filter>
+    <None Include="Content\Num\Animals\White Chicken.png">
+      <Filter>Resource\Animation</Filter>
+    </None>
+    <None Include="Content\Num\Characters\Monsters\Bat.png">
+      <Filter>Resource\Animation</Filter>
     </None>
   </ItemGroup>
 </Project>

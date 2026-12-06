@@ -201,16 +201,18 @@
     <None Include="Content\Levels\Level3.umap" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Content\Materials\Enemy.material" />
     <None Include="Content\Materials\Player.material" />
-    <None Include="Content\Materials\StageBoss.material" />
-    <None Include="Content\Texture\BMP\Bullet.bmp" />
-    <None Include="Content\Texture\BMP\Enemy.bmp" />
-    <None Include="Content\Texture\BMP\Player.bmp" />
-    <None Include="Content\Texture\BMP\StageBoss.bmp" />
-    <None Include="Content\Texture\Bullet.png" />
-    <None Include="Content\Texture\Enemy.png" />
-    <None Include="Content\Texture\Player.png" />
-    <None Include="Content\Texture\StageBoss.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Content\Num\Characters\Farmer\farmer_base_bald.png" />
+    <None Include="Content\Num\Characters\Farmer\skinColors.png" />
+    <None Include="Content\Num\Characters\Farmer\shirts.png" />
+    <None Include="Content\Num\Characters\Farmer\pants.png" />
+    <None Include="Content\Num\Characters\Farmer\hairstyles.png" />
+    <None Include="Content\Num\Characters\Farmer\hats.png" />
+    <None Include="Content\Num\Characters\Abigail.png" />
+    <None Include="Content\Num\Characters\Sam.png" />
+    <None Include="Content\Num\Animals\White Chicken.png" />
+    <None Include="Content\Num\Characters\Monsters\Bat.png" />
   </ItemGroup>
 </Project>

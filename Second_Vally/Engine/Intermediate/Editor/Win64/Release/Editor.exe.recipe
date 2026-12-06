@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\__yours\OneDrive\바탕 화면\CLI\Test\54. Unity Animation\Engine\Binaries\Win64\Release\UE.dll</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\__yours\OneDrive\바탕 화면\CLI\Test\54. Unity Animation\Game\ProjectName\Binaries\Win64\Release\Editor-ProjectName.dll</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\__yours\OneDrive\바탕 화면\CLI\Test\54. Unity Animation\Engine\Binaries\Win64\Release\Editor.exe</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles />
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

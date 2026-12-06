@@ -1,12 +1,28 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Player.h"
 
 APlayer::APlayer()
 {
+
 }
 
 void APlayer::Tick(float _DeltaTime)
 {
+	FVector _Position = GetTransform()->GetPosition();
+
+	if (KEY_REPEAT(EKey::Up))
+		_Position = _Position + FVector(0.0f, -1.0f, 0.0f) * __MoveSpeed * _DeltaTime;
+
+	if (KEY_REPEAT(EKey::Down))
+		_Position = _Position + FVector(0.0f, 1.0f, 0.0f) * __MoveSpeed * _DeltaTime;
+
+	if (KEY_REPEAT(EKey::Left))
+		_Position = _Position + FVector(-1.0f, 0.0f, 0.0f) * __MoveSpeed * _DeltaTime;
+
+	if (KEY_REPEAT(EKey::Right))
+		_Position = _Position + FVector(1.0f, 0.0f, 0.0f) * __MoveSpeed * _DeltaTime;
+
+	GetTransform()->SetPosition(_Position);
 }
 
 void APlayer::TG_PostUpdateWork(float _DeltaTime)
@@ -31,10 +47,25 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //#include "pch.h"
 //#include "Player.h"
 //#include "UE/Collider.h"
 //#include "UE/CameraEngineSystem.h"
+//#include "UE/CameraComponent.h"
 //#include "Bullet.h"
 //
 //#include "UE/InputEngineSystem.h"
@@ -43,6 +74,11 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //#include "UE/LaunchEngineLoop.h"
 //#include "UE/define.h"
 //#include "UE/ResourceEngineSystem.h"
+//#include "UE/AnimatorComponent.h"
+//#include "UE/AnimationFrameBuilder.h"
+//#include "UE/AnimationClip.h"
+//#include "UE/SpriteRendererComponent.h"
+//#include "UE/Texture.h"
 //
 //#include <algorithm>
 //#include <cmath>
@@ -52,10 +88,12 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //{
 //	double RayToActor(const FVector2D& _Origin, const FVector2D& _Direction, const AActor& _Actor)
 //	{
-//		const double MinX = _Actor.__Pos.X - _Actor.__Scale.X * 0.5;
-//		const double MaxX = _Actor.__Pos.X + _Actor.__Scale.X * 0.5;
-//		const double MinY = _Actor.__Pos.Y - _Actor.__Scale.Y * 0.5;
-//		const double MaxY = _Actor.__Pos.Y + _Actor.__Scale.Y * 0.5;
+//		const FVector2D& Position = _Actor.GetTransform()->GetPosition2D();
+//		const FVector2D& Scale = _Actor.GetTransform()->GetScale2D();
+//		const double MinX = Position.X - Scale.X * 0.5;
+//		const double MaxX = Position.X + Scale.X * 0.5;
+//		const double MinY = Position.Y - Scale.Y * 0.5;
+//		const double MaxY = Position.Y + Scale.Y * 0.5;
 //		double Enter = 0.0;
 //		double Exit = (std::numeric_limits<double>::max)();
 //
@@ -82,25 +120,44 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //
 //APlayer::APlayer()
 //{
-//	__Pos = { 960.0f, 540.0f };
-//	__Scale = { 100.0f, 100.0f };
-//	CreateDefaultSubobject<UCollider>()->SetScale({ __Scale.X * 0.5, __Scale.Y * 0.75 });
+//	GetTransform()->SetPosition2D({ 960.0f, 540.0f });
+//	GetTransform()->SetScale2D({ 100.0f, 100.0f });
+//	CreateDefaultSubobject<UCollider>()->SetScale({ GetTransform()->GetScale2D().X * 0.5, GetTransform()->GetScale2D().Y * 0.75 });
 //	SetMaterial(ResourceEngineSystem::GetInstance()->LoadMaterial(TEXT("Materials/Player")));
-//}
-//
-//void APlayer::BeginPlay()
-//{
-//	ACombatCharacter::BeginPlay();
-//	CameraEngineSystem::GetInstance()->SetObservedObject(this);
-//}
-//
-//void APlayer::EndPlay()
-//{
-//	CameraEngineSystem* Camera = CameraEngineSystem::GetInstance();
-//	if (Camera->GetObservedObject() == this)
-//		Camera->SetObservedObject(nullptr);
-//	__bCameraGesture = false;
-//	ACombatCharacter::EndPlay();
+//	__FlightRenderer = CreateDefaultSubobject<USpriteRendererComponent>();
+//	__FlightAnimator = CreateDefaultSubobject<UAnimatorComponent>();
+//	__FlightAnimator->SetRenderer(__FlightRenderer);
+//	__FlightRenderer->SetPixelScale(2.5);
+//	// This BMP uses RGB(248, 0, 248), not full-intensity magenta. Keep its pixels unchanged.
+//	__FlightRenderer->SetColorKey(RGB(248, 0, 248));
+//	const auto FlightTexture = ResourceEngineSystem::GetInstance()->LoadTexture(
+//		TEXT("Animation/Strikers/F-22 Raptor/Animation/Player"));
+//	constexpr LONG FrameWidth = 32, FrameHeight = 40;
+//	constexpr int BankCount = 7;
+//	if (!FlightTexture || FlightTexture->GetWidth() != FrameWidth * BankCount * 2 ||
+//		FlightTexture->GetHeight() != FrameHeight) return;
+//	// Each bank angle has two exhaust frames. The middle pair is straight flight.
+//	for (int Bank = 0; Bank < BankCount; ++Bank)
+//	{
+//		AnimationFrames::FGridSettings Grid;
+//		Grid.CellWidth = FrameWidth; Grid.CellHeight = FrameHeight;
+//		Grid.StartCell = Bank * 2; Grid.FrameCount = 2; Grid.FPS = 10.0;
+//		std::vector<FAnimationFrame> Frames;
+//		std::string FrameError;
+//		if (!AnimationFrames::BuildGrid(FlightTexture->GetWidth(), FlightTexture->GetHeight(), Grid, Frames, FrameError))
+//		{
+//			__FlightAnimator->ClearClips();
+//			return;
+//		}
+//		for (auto& Frame : Frames) Frame.__Pivot = { 0.5, 0.5 };
+//		const auto Clip = AnimationClip::FromFrames(FlightTexture, Frames);
+//		if (!Clip || !__FlightAnimator->AddClip("flight.bank." + std::to_string(Bank), Clip))
+//		{
+//			__FlightAnimator->ClearClips();
+//			return;
+//		}
+//	}
+//	__FlightAnimator->Play("flight.bank.3");
 //}
 //
 //void APlayer::Tick(float _DeltaTime)
@@ -116,12 +173,34 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //		(KEY_REPEAT(EKey::Down) ? 1.0f : 0.0f) -
 //		(KEY_REPEAT(EKey::Up) ? 1.0f : 0.0f);
 //
-//	__Pos.X += Horizontal * __MoveSpeed * static_cast<float>(_DeltaTime);
-//	__Pos.Y += Vertical * __MoveSpeed * static_cast<float>(_DeltaTime);
+//	FVector2D Position = GetTransform()->GetPosition2D();
+//	Position.X += Horizontal * __MoveSpeed * _DeltaTime;
+//	Position.Y += Vertical * __MoveSpeed * _DeltaTime;
+//	GetTransform()->SetPosition2D(Position);
 //
+//	UpdateFlightAnimation(_DeltaTime, Horizontal);
 //	UpdateBodyRotation(_DeltaTime);
 //	UpdateAim(_DeltaTime);
 //	UpdateChargeShot(_DeltaTime);
+//}
+//
+//void APlayer::UpdateFlightAnimation(float _DeltaTime, float _Horizontal)
+//{
+//	if (!__FlightAnimator || !__FlightAnimator->GetPlayingClip()) return;
+//	const int TargetBank = _Horizontal < 0.0f ? 0 : (_Horizontal > 0.0f ? 6 : 3);
+//	if (__FlightBank == TargetBank) { __FlightBankTime = 0.0; return; }
+//	if (!std::isfinite(_DeltaTime) || _DeltaTime <= 0.0f) return;
+//	__FlightBankTime += _DeltaTime;
+//	const int PreviousBank = __FlightBank;
+//	constexpr double BankStepSeconds = 0.08;
+//	while (__FlightBankTime >= BankStepSeconds && __FlightBank != TargetBank)
+//	{
+//		__FlightBankTime -= BankStepSeconds;
+//		__FlightBank += TargetBank > __FlightBank ? 1 : -1;
+//	}
+//	if (__FlightBank == TargetBank) __FlightBankTime = 0.0;
+//	if (__FlightBank != PreviousBank)
+//		__FlightAnimator->Play("flight.bank." + std::to_string(__FlightBank));
 //}
 //
 //void APlayer::UpdateBodyRotation(float _DeltaTime)
@@ -129,9 +208,10 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //	const double RotationInput =
 //		((KEY_PRESSED(EKey::S) || KEY_REPEAT(EKey::S)) ? 1.0 : 0.0) -
 //		((KEY_PRESSED(EKey::A) || KEY_REPEAT(EKey::A)) ? 1.0 : 0.0);
-//	__Rotation = std::fmod(__Rotation + RotationInput * __BodyRotateSpeed * _DeltaTime, 360.0);
-//	if (__Rotation < 0.0)
-//		__Rotation += 360.0;
+//	double Rotation = std::fmod(GetTransform()->GetRotationZ() + RotationInput * __BodyRotateSpeed * _DeltaTime, 360.0);
+//	if (Rotation < 0.0)
+//		Rotation += 360.0;
+//	GetTransform()->SetRotationZ(Rotation);
 //}
 //
 //void APlayer::UpdateAim(float _DeltaTime)
@@ -159,24 +239,10 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //	if (GetForegroundWindow() != FEngineLoop::GetInstance()->GetHandle())
 //	{
 //		CancelChargingBullet();
-//		__bCameraGesture = false;
 //		return;
 //	}
 //
-//	const bool bSpaceDown = KEY_PRESSED(EKey::SpaceBar) || KEY_REPEAT(EKey::SpaceBar);
-//	FVector2D MousePosition;
-//	if (bSpaceDown && KEY_PRESSED(EKey::RightMouseButton)
-//		&& InputEngineSystem::GetInstance()->GetMousePosition(MousePosition))
-//		__bCameraGesture = true;
-//	if (__bCameraGesture)
-//	{
-//		CancelChargingBullet();
-//		if (!bSpaceDown)
-//			__bCameraGesture = false;
-//		return;
-//	}
-//
-//	if (KEY_PRESSED(EKey::SpaceBar))
+//	if (KEY_PRESSED(EKey::NumpadEnter))
 //	{
 //		__bCharging = true;
 //		__ChargeTime = 0.0f;
@@ -185,7 +251,7 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //	if (!__bCharging)
 //		return;
 //
-//	if (KEY_PRESSED(EKey::SpaceBar) || KEY_REPEAT(EKey::SpaceBar))
+//	if (KEY_PRESSED(EKey::NumpadEnter) || KEY_REPEAT(EKey::NumpadEnter))
 //	{
 //		__ChargeTime = std::clamp(
 //			__ChargeTime + _DeltaTime, 0.0f, __ChargeStartDelay + __MaxChargeTime);
@@ -194,7 +260,7 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //			UpdateChargingBullet(std::clamp(
 //				(__ChargeTime - __ChargeStartDelay) / __MaxChargeTime, 0.0f, 1.0f));
 //	}
-//	else if (KEY_RELEASED(EKey::SpaceBar))
+//	else if (KEY_RELEASED(EKey::NumpadEnter))
 //	{
 //		const float ChargeRatio = std::clamp(
 //			(__ChargeTime - __ChargeStartDelay) / __MaxChargeTime, 0.0f, 1.0f);
@@ -230,6 +296,8 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //	if (SavedDC == 0)
 //		return;
 //
+//	const FVector2D& Position = GetTransform()->GetPosition2D();
+//	const FVector2D& Scale = GetTransform()->GetScale2D();
 //	HPEN GuidePen = CreatePen(PS_DOT, 1, RGB(255, 40, 40));
 //	HGDIOBJ PreviousPen = SelectObject(_DC, GuidePen);
 //	HGDIOBJ PreviousBrush = SelectObject(_DC, GetStockObject(NULL_BRUSH));
@@ -242,14 +310,15 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //		{
 //			for (const std::unique_ptr<AActor>& Actor : Level->GetActors(static_cast<EActorGroup>(GroupIndex)))
 //			{
-//				if (Actor == nullptr || Actor.get() == this || Actor.get() == __ChargingBullet)
+//				if (Actor == nullptr || Actor.get() == this || Actor.get() == __ChargingBullet
+//					|| !Actor->IsEnabled() || !Actor->IsRenderable())
 //					continue;
-//				GuideLength = (std::min)(GuideLength, RayToActor(__Pos, Direction, *Actor));
+//				GuideLength = (std::min)(GuideLength, RayToActor(Position, Direction, *Actor));
 //			}
 //		}
 //	}
-//	const FVector2D RenderPosition = CameraEngineSystem::GetInstance()->GetRenderPos(__Pos);
-//	const FVector2D GuideEnd = CameraEngineSystem::GetInstance()->GetRenderPos(__Pos + Direction * GuideLength);
+//	const FVector2D RenderPosition = GetRenderView().WorldToClientPoint(GetTransform()->GetPosition2D());
+//	const FVector2D GuideEnd = GetRenderView().WorldToClientPoint(GetTransform()->GetPosition2D() + Direction * GuideLength);
 //	MoveToEx(_DC, static_cast<int>(RenderPosition.X), static_cast<int>(RenderPosition.Y), nullptr);
 //	LineTo(_DC, static_cast<int>(GuideEnd.X), static_cast<int>(GuideEnd.Y));
 //
@@ -259,11 +328,9 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //	SelectObject(_DC, GetStockObject(DC_BRUSH));
 //	SelectObject(_DC, GetStockObject(NULL_PEN));
 //	SetDCBrushColor(_DC, RGB(55, 145, 210));
-//	if (!RenderMaterial()) Rectangle(_DC,
-//		static_cast<int>(RenderPosition.X - __Scale.X * 0.5),
-//		static_cast<int>(RenderPosition.Y - __Scale.Y * 0.5),
-//		static_cast<int>(RenderPosition.X + __Scale.X * 0.5),
-//		static_cast<int>(RenderPosition.Y + __Scale.Y * 0.5));
+//	// The Level draws SpriteRenderer after this Actor's guide line; do not draw the old material over it.
+//	if (!__FlightRenderer || !__FlightRenderer->GetSprite())
+//		if (!RenderMaterial()) GetRenderView().DrawWorldRectangle(_DC, GetTransform()->GetPosition2D(), GetTransform()->GetScale2D(), GetTransform()->GetRotationZ());
 //	RestoreDC(_DC, SavedDC);
 //}
 //
@@ -279,7 +346,7 @@ void APlayer::OnCollisionExit(UCollider* _Other)
 //		LevelManager->GetCurrentLevel() == LevelManager->GetLevel(TEXT("SecondLevel"));
 //	LevelManager->OpenLevel(
 //		bIsMainLevel ? TEXT("SecondLevel") :
-//		bIsSecondLevel ? TEXT("Level3") : TEXT("MainLevel"));
+//		bIsSecondLevel ? TEXT("Level3") : TEXT("FarmerLevel"));
 //}
 
 

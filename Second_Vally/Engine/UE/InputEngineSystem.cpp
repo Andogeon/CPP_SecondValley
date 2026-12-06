@@ -5,6 +5,8 @@
 HRESULT InputEngineSystem::Initialize()
 {
 	__KeyStates.fill(FKeyStateData{});
+	__EnterDown = false;
+	__NumpadEnterDown = false;
 	__MousePosition = {};
 	__bMousePositionValid = false;
 
@@ -17,6 +19,8 @@ HRESULT InputEngineSystem::Initialize()
 void InputEngineSystem::Deinitialize()
 {
 	__KeyStates.fill(FKeyStateData{});
+	__EnterDown = false;
+	__NumpadEnterDown = false;
 	__MousePosition = {};
 	__bMousePositionValid = false;
 }
@@ -27,6 +31,7 @@ void InputEngineSystem::Tick(float _DeltaTime)
 
 	const HWND Window = FEngineLoop::GetInstance()->GetHandle();
 	const bool IsGameWindowActive = Window != nullptr && GetForegroundWindow() == Window;
+	if (!IsGameWindowActive) { __EnterDown = false; __NumpadEnterDown = false; }
 	POINT MousePosition = {};
 	RECT ClientRect = {};
 	__bMousePositionValid = IsGameWindowActive && GetCursorPos(&MousePosition)
@@ -41,8 +46,8 @@ void InputEngineSystem::Tick(float _DeltaTime)
 		const int VirtualKey = ToVirtualKey(Key);
 		FKeyStateData& KeyState = __KeyStates[KeyIndex];
 
-		const bool bCurrentActive = IsGameWindowActive && VirtualKey >= 0 &&
-			((GetAsyncKeyState(VirtualKey) & 0x8000) != 0);
+		const bool bCurrentActive = IsGameWindowActive && (Key == EKey::NumpadEnter ? __NumpadEnterDown :
+			Key == EKey::Enter ? __EnterDown : VirtualKey >= 0 && ((GetAsyncKeyState(VirtualKey) & 0x8000) != 0));
 
 		if (!KeyState.bPrevActive && !bCurrentActive)
 			KeyState.State = EKeyState::None;
@@ -217,4 +222,19 @@ int InputEngineSystem::ToVirtualKey(EKey _Key)
 	}
 
 	return -1;
+}
+
+void InputEngineSystem::HandleKeyMessage(UINT _Message, WPARAM _Key, LPARAM _Data)
+{
+    if (_Message == WM_KILLFOCUS)
+    {
+        __EnterDown = false;
+        __NumpadEnterDown = false;
+        return;
+    }
+    if (_Key != VK_RETURN) return;
+    const bool Down = _Message == WM_KEYDOWN || _Message == WM_SYSKEYDOWN;
+    if (!Down && _Message != WM_KEYUP && _Message != WM_SYSKEYUP) return;
+    if ((_Data & (LPARAM{1} << 24)) != 0) __NumpadEnterDown = Down;
+    else __EnterDown = Down;
 }

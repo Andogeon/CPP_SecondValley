@@ -24,3 +24,5 @@ public:
 	void RemoveTag(const std::string& _Tag);
 	bool HasTag(const std::string& _Tag) const;
 };
+
+#include "Object.inl"

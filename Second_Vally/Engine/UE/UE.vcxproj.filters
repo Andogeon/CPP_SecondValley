@@ -2,7 +2,79 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="DllMain">
-      <UniqueIdentifier>{66308d17-bd42-497e-b698-0d8713c35ee1}</UniqueIdentifier>
+      <UniqueIdentifier>{59bf4983-191e-4cc7-8c33-ba93ff1d0296}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DllMain\Pch">
+      <UniqueIdentifier>{802ce284-d6c1-41d6-b3b7-ea60971841de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DllMain\Etc">
+      <UniqueIdentifier>{993d4bf7-d558-4f0b-a3b7-cef194cf1f78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity">
+      <UniqueIdentifier>{26aa7bb9-4854-465f-b6c6-406766a6dba8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components">
+      <UniqueIdentifier>{56D34296-83E0-5B74-B958-B8012EF35470}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\ActorComponent">
+      <UniqueIdentifier>{C7DDC95C-909F-5BE6-833F-24B18ECA8F55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\TransformComponent">
+      <UniqueIdentifier>{B99CD572-B7B8-4B99-A18B-B3B7A9D99578}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\AnimatorComponent">
+      <UniqueIdentifier>{6b3040d8-2d6d-40e6-9c5a-c53a11c83c03}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\CameraComponent">
+      <UniqueIdentifier>{4ab11d59-87ba-40f1-b023-f9971c3e3886}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\ColliderComponent">
+      <UniqueIdentifier>{a8d1ceed-d3b1-41db-9ae0-0cf0a52257b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\SpriteLibraryComponent">
+      <UniqueIdentifier>{95821c4f-e9ec-4c95-8869-210212f89cf6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\SpriteRendererComponent">
+      <UniqueIdentifier>{8c0d3cb4-4b73-4df3-a37e-4857fdd83c54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Components\SpriteResolverComponent">
+      <UniqueIdentifier>{e1e1e324-ffaf-4b5d-8aa5-2bfba5401655}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Engine">
+      <UniqueIdentifier>{d39e39cf-6eb4-4633-82e1-f4969e70a4b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Interface">
+      <UniqueIdentifier>{b5cf61aa-73b3-4bce-a678-3e9686bb568f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Object">
+      <UniqueIdentifier>{83e85f20-5f97-4b3e-922d-232bdadc28a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Object\Actor">
+      <UniqueIdentifier>{60D3366F-BED2-54B4-AFA2-6124982FC7AC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Object\Actor\Pawn">
+      <UniqueIdentifier>{C070BD83-548B-5E75-83A9-9E14DDE8C07B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Object\Actor\Pawn\Character">
+      <UniqueIdentifier>{B85393D2-FCFA-5D81-B0FC-BE540591EC9F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Resources">
+      <UniqueIdentifier>{20059b59-e220-42dd-8c36-3a64fd8a1f71}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Resources\Materials">
+      <UniqueIdentifier>{33606C08-C414-5222-8938-C11E3FAB52CE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Resources\Texture">
+      <UniqueIdentifier>{bc4533de-04cf-46f0-a542-bd71258bdd72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Resources\Sound">
+      <UniqueIdentifier>{EE4EBA29-5A79-59F6-B185-D677F6EDFECF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\World">
+      <UniqueIdentifier>{8DDBF6AC-AC75-58B4-BFDD-8662D4D4145E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\World\Level">
+      <UniqueIdentifier>{9603163F-968C-53BE-B088-23B3B7ACA4D3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Runtime">
       <UniqueIdentifier>{C8D9BEE3-D020-50C1-8E28-A0C322892F6A}</UniqueIdentifier>
@@ -43,101 +115,67 @@
     <Filter Include="Runtime\Core\UObject\Name">
       <UniqueIdentifier>{0E7C8F77-7A40-5213-95FD-D045B8B333CC}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Runtime\Engine">
+      <UniqueIdentifier>{94FF7BD9-B12F-559E-82F8-2A092A7400BA}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Runtime\Launch">
       <UniqueIdentifier>{3B43F622-36F4-5560-820C-66C538F5FE86}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="DllMain\Etc">
-      <UniqueIdentifier>{babd375f-c9a7-4c38-85a0-561b598440a9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="DllMain\Pch">
-      <UniqueIdentifier>{165715cf-e776-4adf-a833-f65b1b734ccc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity">
-      <UniqueIdentifier>{590cc592-c90d-4afd-8237-7da7158382c8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Components">
-      <UniqueIdentifier>{56D34296-83E0-5B74-B958-B8012EF35470}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Components\ActorComponent">
-      <UniqueIdentifier>{C7DDC95C-909F-5BE6-833F-24B18ECA8F55}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Components\CollderComponent">
-      <UniqueIdentifier>{294bc323-9e86-4ff5-80e0-4d1ce4f8bd23}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Interface">
-      <UniqueIdentifier>{8CF63654-8442-4C49-BB71-ECF98DBC2F1E}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Object">
-      <UniqueIdentifier>{d463cde8-1c85-4043-9609-584d306ac03d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Object\Actor">
-      <UniqueIdentifier>{60D3366F-BED2-54B4-AFA2-6124982FC7AC}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Object\Actor\Pawn">
-      <UniqueIdentifier>{C070BD83-548B-5E75-83A9-9E14DDE8C07B}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Object\Actor\Pawn\Character">
-      <UniqueIdentifier>{B85393D2-FCFA-5D81-B0FC-BE540591EC9F}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Object\Controller">
-      <UniqueIdentifier>{5E941819-432A-501A-A253-56FFAD0A4F66}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Resources">
-      <UniqueIdentifier>{b2080224-27ea-458b-9a35-e3a1d41f8855}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Resources\Materials">
-      <UniqueIdentifier>{33606C08-C414-5222-8938-C11E3FAB52CE}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Resources\Sound">
-      <UniqueIdentifier>{EE4EBA29-5A79-59F6-B185-D677F6EDFECF}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Resources\Texture">
-      <UniqueIdentifier>{3cd20f21-a071-4d60-947f-1cf6cb2e956f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\World">
-      <UniqueIdentifier>{8DDBF6AC-AC75-58B4-BFDD-8662D4D4145E}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\World\Level">
-      <UniqueIdentifier>{9603163F-968C-53BE-B088-23B3B7ACA4D3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entity\Engine">
-      <UniqueIdentifier>{ec7cbd31-6952-4ec3-96fe-007692f60e9f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems">
-      <UniqueIdentifier>{CBFCEED5-970D-53C6-92C4-5C6C9AB4B536}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\AppTimeEngineSystem">
-      <UniqueIdentifier>{dfbe20e9-ca0e-4c1d-baa8-2ace771ce846}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\CameraEngineSystem">
-      <UniqueIdentifier>{c21be267-fc5e-4e22-b551-24fb95057546}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\CollisionEngineSystem">
-      <UniqueIdentifier>{9088327b-b96d-4780-81fd-634b8d02fc65}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\EventEngineSystem">
-      <UniqueIdentifier>{e45047eb-d298-4630-8a8f-a775ebd502fb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\InputEngineSystem">
-      <UniqueIdentifier>{9facdc57-dde0-4aa0-a4d9-50b77cfb41d0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\LevelEngineSystem">
-      <UniqueIdentifier>{2b5b131a-4b18-44f8-a851-527f1deab8e3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\PathEngineSystem">
-      <UniqueIdentifier>{12a3cbac-bc40-476f-a7a9-fc562e2430de}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Systems\ResourceEngineSystem">
-      <UniqueIdentifier>{9167ff68-f426-437e-8fb6-c9f139246afd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Runtime\Engine">
-      <UniqueIdentifier>{5003F0A1-E0DF-57E9-8D76-FA1F8A4ABA98}</UniqueIdentifier>
     </Filter>
     <Filter Include="SystemHeader">
       <UniqueIdentifier>{BE9A3F9D-08FD-5520-B2E1-3FBECE9702BA}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Entity\Resources\Animation">
-      <UniqueIdentifier>{ad09619b-3ee4-41d3-9ef7-30bbfaeb2f95}</UniqueIdentifier>
+    <Filter Include="Entity\Object\Controller">
+      <UniqueIdentifier>{5E941819-432A-501A-A253-56FFAD0A4F66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Animation" />
+    <Filter Include="Entity\Animation\Animation">
+      <UniqueIdentifier>{eee012e1-a509-48fb-a5d1-83e63f1de8a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Animation\Sprite">
+      <UniqueIdentifier>{f29b2718-586b-4f38-9c71-98af476192fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Animation\Sprite\SpriteAtlas">
+      <UniqueIdentifier>{2bbf4f01-6fb1-404a-9db9-c886ea54e196}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Animation\Sprite\SpriteLibrary">
+      <UniqueIdentifier>{25bd31bf-8469-490d-84c3-b73207ce21c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Animation\Animation\AnimationSequence">
+      <UniqueIdentifier>{78560f1b-cffb-4bf6-bb88-e41d8b656881}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Animation\Animation\AnimationFrameBuilder">
+      <UniqueIdentifier>{89960b7c-3d3b-4076-b84d-5b78bf3ce5a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Animation\Animation\AnimationClip">
+      <UniqueIdentifier>{ba277ebb-7fda-4136-804f-868286d52cfc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Rendering" />
+    <Filter Include="Runtime\Systems">
+      <UniqueIdentifier>{CBFCEED5-970D-53C6-92C4-5C6C9AB4B536}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\AppTimeEngineSystem">
+      <UniqueIdentifier>{64c8ae18-f5f4-46d8-a33c-99f9532214f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\CameraEngineSystem">
+      <UniqueIdentifier>{04835a4b-b9bf-427a-bb53-001f57eaebf3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\CollisionEngineSystem">
+      <UniqueIdentifier>{59205ff0-9bb5-4eaa-ad2e-0705b229d09a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\EventEngineSystem">
+      <UniqueIdentifier>{0e45c025-729f-4147-94e6-aedf592c9368}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\InputEngineSystem">
+      <UniqueIdentifier>{c305e435-b428-4b95-9c2a-6f0c51a88fc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\LevelEngineSystem">
+      <UniqueIdentifier>{f75d3df5-f41a-4dfb-babf-9a651785c70d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\PathEngineSystem">
+      <UniqueIdentifier>{ed36fc28-df77-4b13-9c3a-4e0fb9993d09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Systems\ResourceEngineSystem">
+      <UniqueIdentifier>{581b26c6-53e4-4b88-b266-613f0c4faa0c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -152,12 +190,6 @@
     </ClInclude>
     <ClInclude Include="EngineMinimal.h">
       <Filter>SystemHeader</Filter>
-    </ClInclude>
-    <ClInclude Include="Tickable.h">
-      <Filter>Entity\Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="Renderable.h">
-      <Filter>Entity\Interface</Filter>
     </ClInclude>
     <ClInclude Include="Actor.h">
       <Filter>Entity\Object\Actor</Filter>
@@ -288,9 +320,6 @@
     <ClInclude Include="Controller.h">
       <Filter>Entity\Object\Controller</Filter>
     </ClInclude>
-    <ClInclude Include="EngineBaseTypes.h">
-      <Filter>Runtime\Engine</Filter>
-    </ClInclude>
     <ClInclude Include="Template.h">
       <Filter>SystemHeader</Filter>
     </ClInclude>
@@ -315,11 +344,71 @@
     <ClInclude Include="framework.h">
       <Filter>DllMain\Etc</Filter>
     </ClInclude>
+    <ClInclude Include="AnimatorComponent.h">
+      <Filter>Entity\Components\AnimatorComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraComponent.h">
+      <Filter>Entity\Components\CameraComponent</Filter>
+    </ClInclude>
     <ClInclude Include="Collider.h">
-      <Filter>Entity\Components\CollderComponent</Filter>
+      <Filter>Entity\Components\ColliderComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteLibraryComponent.h">
+      <Filter>Entity\Components\SpriteLibraryComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteRendererComponent.h">
+      <Filter>Entity\Components\SpriteRendererComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteResolverComponent.h">
+      <Filter>Entity\Components\SpriteResolverComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine.h">
+      <Filter>Entity\Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderable.h">
+      <Filter>Entity\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Tickable.h">
+      <Filter>Entity\Interface</Filter>
     </ClInclude>
     <ClInclude Include="EngineLoop.h">
       <Filter>Entity\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineSystem.h">
+      <Filter>Entity\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Object.h">
+      <Filter>Entity\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Object.inl">
+      <Filter>Entity\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>Entity\Resources\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="AssetResource.h">
+      <Filter>Entity\Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>Entity\Animation\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationClip.h">
+      <Filter>Entity\Animation\Animation\AnimationClip</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationFrameBuilder.h">
+      <Filter>Entity\Animation\Animation\AnimationFrameBuilder</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationSequence.h">
+      <Filter>Entity\Animation\Animation\AnimationSequence</Filter>
+    </ClInclude>
+    <ClInclude Include="Sprite.h">
+      <Filter>Entity\Animation\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteAtlas.h">
+      <Filter>Entity\Animation\Sprite\SpriteAtlas</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteLibrary.h">
+      <Filter>Entity\Animation\Sprite\SpriteLibrary</Filter>
     </ClInclude>
     <ClInclude Include="AppTimeEngineSystem.h">
       <Filter>Runtime\Systems\AppTimeEngineSystem</Filter>
@@ -345,26 +434,11 @@
     <ClInclude Include="ResourceEngineSystem.h">
       <Filter>Runtime\Systems\ResourceEngineSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSystem.h">
-      <Filter>Entity\Interface</Filter>
+    <ClInclude Include="EngineBaseTypes.h">
+      <Filter>Runtime\Engine</Filter>
     </ClInclude>
-    <ClInclude Include="Object.h">
-      <Filter>Entity\Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Texture.h">
-      <Filter>Entity\Resources\Texture</Filter>
-    </ClInclude>
-    <ClInclude Include="AssetResource.h">
-      <Filter>Entity\Resources</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine.h">
-      <Filter>Entity\Engine</Filter>
-    </ClInclude>
-    <ClInclude Include="Animation.h">
-      <Filter>Entity\Resources\Animation</Filter>
-    </ClInclude>
-    <ClInclude Include="Animator.h">
-      <Filter>Entity\Resources\Animation</Filter>
+    <ClInclude Include="SceneView.h">
+      <Filter>Runtime\Rendering</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -401,17 +475,65 @@
     <ClCompile Include="Level.cpp">
       <Filter>Entity\World\Level</Filter>
     </ClCompile>
-    <ClCompile Include="Renderable.cpp">
-      <Filter>Entity\Interface</Filter>
-    </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>DllMain\Pch</Filter>
     </ClCompile>
     <ClCompile Include="dllmain.cpp">
       <Filter>DllMain\Etc</Filter>
     </ClCompile>
+    <ClCompile Include="AnimatorComponent.cpp">
+      <Filter>Entity\Components\AnimatorComponent</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraComponent.cpp">
+      <Filter>Entity\Components\CameraComponent</Filter>
+    </ClCompile>
     <ClCompile Include="Collider.cpp">
-      <Filter>Entity\Components\CollderComponent</Filter>
+      <Filter>Entity\Components\ColliderComponent</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteLibraryComponent.cpp">
+      <Filter>Entity\Components\SpriteLibraryComponent</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteRendererComponent.cpp">
+      <Filter>Entity\Components\SpriteRendererComponent</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteResolverComponent.cpp">
+      <Filter>Entity\Components\SpriteResolverComponent</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine.cpp">
+      <Filter>Entity\Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderable.cpp">
+      <Filter>Entity\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Object.cpp">
+      <Filter>Entity\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Texture.cpp">
+      <Filter>Entity\Resources\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="AssetResource.cpp">
+      <Filter>Entity\Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>Entity\Animation\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimationClip.cpp">
+      <Filter>Entity\Animation\Animation\AnimationClip</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimationFrameBuilder.cpp">
+      <Filter>Entity\Animation\Animation\AnimationFrameBuilder</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimationSequence.cpp">
+      <Filter>Entity\Animation\Animation\AnimationSequence</Filter>
+    </ClCompile>
+    <ClCompile Include="Sprite.cpp">
+      <Filter>Entity\Animation\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteAtlas.cpp">
+      <Filter>Entity\Animation\Sprite\SpriteAtlas</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteLibrary.cpp">
+      <Filter>Entity\Animation\Sprite\SpriteLibrary</Filter>
     </ClCompile>
     <ClCompile Include="AppTimeEngineSystem.cpp">
       <Filter>Runtime\Systems\AppTimeEngineSystem</Filter>
@@ -437,23 +559,8 @@
     <ClCompile Include="ResourceEngineSystem.cpp">
       <Filter>Runtime\Systems\ResourceEngineSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Object.cpp">
-      <Filter>Entity\Object</Filter>
-    </ClCompile>
-    <ClCompile Include="Texture.cpp">
-      <Filter>Entity\Resources\Texture</Filter>
-    </ClCompile>
-    <ClCompile Include="AssetResource.cpp">
-      <Filter>Entity\Resources</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine.cpp">
-      <Filter>Entity\Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="Animation.cpp">
-      <Filter>Entity\Resources\Animation</Filter>
-    </ClCompile>
-    <ClCompile Include="Animator.cpp">
-      <Filter>Entity\Resources\Animation</Filter>
+    <ClCompile Include="SceneView.cpp">
+      <Filter>Runtime\Rendering</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -517,5 +624,15 @@
     <ClCompile Include="Material.cpp">
       <Filter>Entity\Resources\Materials</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="TransformComponent.h">
+      <Filter>Entity\Components\TransformComponent</Filter>
+    </ClInclude>
+    <ClCompile Include="TransformComponent.cpp">
+      <Filter>Entity\Components\TransformComponent</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
   </ItemGroup>
 </Project>

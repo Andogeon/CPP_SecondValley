@@ -1,10 +1,11 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "ResourceEngineSystem.h"
 #include "Engine.h"
 #include "PathEngineSystem.h"
 #include "Texture.h"
 #include "Sound.h"
 #include "Material.h"
+#include "SpriteAtlas.h"
 
 #include <fstream>
 #include <string>
@@ -29,7 +30,8 @@ void ResourceEngineSystem::Deinitialize()
 	__ContentRoots.clear();
 }
 
-std::filesystem::path ResourceEngineSystem::ResolveResourcePath(const std::filesystem::path& _RelativePath, FString* _Error) const
+std::filesystem::path ResourceEngineSystem::ResolveResourcePath(const std::filesystem::path& _RelativePath,
+    FString* _Error, bool _TextureOnly) const
 {
     if (_Error) _Error->Empty();
     const auto Fail = [&](const wchar_t* _Message) -> std::filesystem::path
@@ -74,6 +76,18 @@ std::filesystem::path ResourceEngineSystem::ResolveResourcePath(const std::files
         {
             if (Error) return Fail(TEXT("Resource directory could not be scanned."));
             if (_wcsicmp(Iter->path().stem().c_str(), Relative.filename().c_str()) != 0) continue;
+            if (_TextureOnly)
+            {
+                // GDI+ image candidates only: an adjacent YAML/XML sidecar is not another Texture.
+                const auto Extension = Iter->path().extension().wstring();
+                constexpr const wchar_t* ImageExtensions[] = {
+                    TEXT(".png"), TEXT(".bmp"), TEXT(".dib"), TEXT(".rle"), TEXT(".jpg"), TEXT(".jpeg"), TEXT(".jpe"), TEXT(".jfif"),
+                    TEXT(".gif"), TEXT(".tif"), TEXT(".tiff"), TEXT(".exif"), TEXT(".ico"), TEXT(".wmf"), TEXT(".emf") };
+                bool IsImage = false;
+                for (const auto* Candidate : ImageExtensions)
+                    if (_wcsicmp(Extension.c_str(), Candidate) == 0) { IsImage = true; break; }
+                if (!IsImage) continue;
+            }
             if (!Iter->is_regular_file(Error))
             {
                 if (Error) return Fail(TEXT("Resource candidate could not be inspected."));
@@ -109,6 +123,11 @@ FString ResourceEngineSystem::NormalizeResourcePath(const FString& _RelativePath
 std::shared_ptr<Texture> ResourceEngineSystem::LoadTexture(const FString& _RelativePath, FString* _Error)
 {
     return LoadAsset<Texture>(_RelativePath, _Error);
+}
+
+std::shared_ptr<SpriteAtlas> ResourceEngineSystem::LoadSpriteAtlas(const FString& _RelativePath, FString* _Error)
+{
+    return LoadAsset<SpriteAtlas>(_RelativePath, _Error);
 }
 
 std::shared_ptr<Sound> ResourceEngineSystem::LoadSound(const FString& _RelativePath, FString* _Error)
@@ -164,4 +183,59 @@ void ResourceEngineSystem::AddContentRoot(const FString& _ContentRoot)
 			return;
 	}
 	__ContentRoots.push_back(Root);
+}
+
+bool ResourceEngineSystem::IsSupportedTextureFile(const std::filesystem::path& _FilePath)
+{
+    const auto Extension = _FilePath.extension().wstring();
+    constexpr const wchar_t* Extensions[] = {
+        TEXT(".png"), TEXT(".bmp"), TEXT(".dib"), TEXT(".rle"), TEXT(".jpg"), TEXT(".jpeg"), TEXT(".jpe"), TEXT(".jfif"),
+        TEXT(".gif"), TEXT(".tif"), TEXT(".tiff"), TEXT(".exif"), TEXT(".ico"), TEXT(".wmf"), TEXT(".emf") };
+    for (const auto* Candidate : Extensions)
+        if (_wcsicmp(Extension.c_str(), Candidate) == 0) return true;
+    return false;
+}
+
+std::filesystem::path ResourceEngineSystem::ResolveContentFile(const std::filesystem::path& _FilePath,
+    std::filesystem::path& _RelativePath, FString* _Error) const
+{
+    const auto Fail = [&](const wchar_t* Message) -> std::filesystem::path
+    { if (_Error) *_Error = Message; return {}; };
+    _RelativePath.clear();
+    if (_FilePath.empty() || !_FilePath.is_absolute() || _FilePath.native().find(L'\0') != std::wstring::npos)
+        return Fail(TEXT("Choose a file inside Project or Engine Content."));
+    std::error_code Error;
+    const auto File = std::filesystem::canonical(_FilePath, Error);
+    if (Error || !std::filesystem::is_regular_file(File, Error))
+        return Fail(TEXT("The selected resource file cannot be read."));
+    std::vector<std::filesystem::path> Roots;
+    { std::lock_guard<std::mutex> Lock(__ContentRootMutex); Roots = __ContentRoots; }
+    for (const auto& Root : Roots)
+    {
+        Error.clear();
+        const auto CanonicalRoot = std::filesystem::weakly_canonical(Root, Error);
+        if (Error) continue;
+        // Windows paths are case-insensitive; canonical() preserves some caller casing.
+        const auto LowerRoot = std::filesystem::path(FString(CanonicalRoot.wstring()).ToLower().ToWide());
+        const auto LowerFile = std::filesystem::path(FString(File.wstring()).ToLower().ToWide());
+        const auto Within = LowerFile.lexically_relative(LowerRoot);
+        if (Within.empty() || Within.has_root_path() || Within == TEXT(".")) continue;
+        bool Escapes = false;
+        for (const auto& Part : Within) if (Part == TEXT("..")) Escapes = true;
+        if (Escapes) continue;
+        _RelativePath = Within;
+        if (_Error) _Error->Empty();
+        return File;
+    }
+    return Fail(TEXT("The selected resource must stay inside a registered Content folder."));
+}
+
+std::shared_ptr<Texture> ResourceEngineSystem::LoadTextureFile(const std::filesystem::path& _FilePath, FString* _Error)
+{
+    return LoadAssetFile<Texture>(_FilePath, _Error);
+}
+
+std::shared_ptr<SpriteAtlas> ResourceEngineSystem::LoadSpriteAtlasFile(const std::filesystem::path& _FilePath, FString* _Error)
+{
+    return LoadAssetFile<SpriteAtlas>(_FilePath, _Error);
 }

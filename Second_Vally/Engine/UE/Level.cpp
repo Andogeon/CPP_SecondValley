@@ -34,8 +34,10 @@ AActor* ULevel::AddActorImmediate(std::unique_ptr<AActor> _Actor, EActorGroup _G
     if (__bActive)
     {
         Actor->PreInitializeComponents();
+        Actor->InitializeComponents();
         Actor->PostInitializeComponents();
         Actor->BeginPlay();
+        Actor->BeginPlayComponents();
     }
     return Actor;
 }
@@ -65,7 +67,7 @@ std::unique_ptr<AActor> ULevel::ExtractActor(AActor* _Actor)
         Group.erase(Found);
         Actor->SetEnabled(false);
         CollisionEngineSystem::GetInstance()->RemoveActor(Actor.get());
-        if (__bActive) Actor->EndPlay();
+        if (__bActive) { Actor->EndPlayComponents(); Actor->EndPlay(); }
         Actor->Destroy();
         Actor->Destroyed();
         return Actor;
@@ -87,7 +89,7 @@ void ULevel::ClearActors()
         {
             Actor->SetEnabled(false);
             CollisionEngineSystem::GetInstance()->RemoveActor(Actor.get());
-            if (__bActive) Actor->EndPlay();
+            if (__bActive) { Actor->EndPlayComponents(); Actor->EndPlay(); }
             Actor->Destroy();
             Actor->Destroyed();
         }
@@ -135,8 +137,11 @@ void ULevel::Tick(float _DeltaTime)
 	{
 		for (const std::unique_ptr<AActor>& Actor : ActorGroup)
 		{
-			if (Actor->IsEnabled() && Actor->IsTickable())
-				Actor->Tick(_DeltaTime);
+			if (Actor->IsEnabled())
+			{
+				if (Actor->IsTickable()) Actor->Tick(_DeltaTime);
+				Actor->TickComponents(_DeltaTime);
+			}
 		}
 	}
 
@@ -155,6 +160,9 @@ void ULevel::TG_PostUpdateWork(float _DeltaTime)
 				Actor->TG_PostUpdateWork(_DeltaTime);
 		}
 	}
+	for (const auto& ActorGroup : __ActorGroups)
+		for (const auto& Actor : ActorGroup)
+			if (Actor->IsEnabled()) Actor->LateUpdateComponents(_DeltaTime);
 }
 
 void ULevel::Render()
@@ -166,8 +174,11 @@ void ULevel::Render()
 	{
 		for (const std::unique_ptr<AActor>& Actor : ActorGroup)
 		{
-			if (Actor->IsEnabled() && Actor->IsRenderable())
-				Actor->Render();
+			if (Actor->IsEnabled() && Actor->IsRenderable() && GetRenderView().IncludesLayer(Actor->GetLayer()))
+            {
+                Actor->Render();
+                Actor->RenderComponents();
+            }
 		}
 	}
 }
@@ -184,8 +195,10 @@ void ULevel::Activate()
 		for (const std::unique_ptr<AActor>& Actor : ActorGroup)
 		{
 			Actor->PreInitializeComponents();
+			Actor->InitializeComponents();
 			Actor->PostInitializeComponents();
 			Actor->BeginPlay();
+			Actor->BeginPlayComponents();
 		}
 	}
 
@@ -205,6 +218,7 @@ void ULevel::Deactivate()
 			++ActorIterator)
 		{
 			CollisionEngineSystem::GetInstance()->RemoveActor(ActorIterator->get());
+			(*ActorIterator)->EndPlayComponents();
 			(*ActorIterator)->EndPlay();
 		}
 	}

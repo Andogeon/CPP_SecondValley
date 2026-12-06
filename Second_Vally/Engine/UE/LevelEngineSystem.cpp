@@ -5,7 +5,7 @@
 HRESULT LevelEngineSystem::Initialize()
 {
 	FTickableGameObject::bCanEverTick = true;
-	IRenderable::bCanEverRender = true;
+	IRenderable::bCanEverRender = false;
 
 	return S_OK;
 }

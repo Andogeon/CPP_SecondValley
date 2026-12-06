@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -165,18 +165,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Animation.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClInclude>
-    <ClInclude Include="Animator.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClInclude>
     <ClInclude Include="AppTimeEngineSystem.h" />
     <ClInclude Include="InputEngineSystem.h" />
     <ClInclude Include="Actor.h" />
@@ -195,6 +183,7 @@
     <ClInclude Include="LevelEngineSystem.h" />
     <ClInclude Include="PathEngineSystem.h" />
     <ClInclude Include="Object.h" />
+    <ClInclude Include="Object.inl" />
     <ClInclude Include="Pawn.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Renderable.h" />
@@ -245,18 +234,6 @@
     <ClInclude Include="Math\VectorRegister.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Animation.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="Animator.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClCompile>
     <ClCompile Include="Renderable.cpp" />
     <ClCompile Include="AppTimeEngineSystem.cpp" />
     <ClCompile Include="InputEngineSystem.cpp" />
@@ -333,7 +310,47 @@
     <ClCompile Include="EventEngineSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="TransformComponent.h" />
+    <ClCompile Include="TransformComponent.cpp" />
     <ClInclude Include="CameraEngineSystem.h" />
     <ClCompile Include="CameraEngineSystem.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="SceneView.h" />
+    <ClCompile Include="SceneView.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CameraComponent.h" />
+    <ClCompile Include="CameraComponent.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Animation.h" />
+    <ClCompile Include="Animation.cpp" />
+    <ClInclude Include="SpriteAtlas.h" />
+    <ClCompile Include="SpriteAtlas.cpp" />
+    <ClInclude Include="AnimatorComponent.h" />
+    <ClCompile Include="AnimatorComponent.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Sprite.h" />
+    <ClCompile Include="Sprite.cpp" />
+    <ClInclude Include="AnimationClip.h" />
+    <ClCompile Include="AnimationClip.cpp" />
+    <ClInclude Include="SpriteLibrary.h" />
+    <ClCompile Include="SpriteLibrary.cpp" />
+    <ClInclude Include="SpriteRendererComponent.h" />
+    <ClCompile Include="SpriteRendererComponent.cpp" />
+    <ClInclude Include="SpriteLibraryComponent.h" />
+    <ClCompile Include="SpriteLibraryComponent.cpp" />
+    <ClInclude Include="SpriteResolverComponent.h" />
+    <ClCompile Include="SpriteResolverComponent.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AnimationFrameBuilder.h" />
+    <ClCompile Include="AnimationFrameBuilder.cpp" />
+    <ClInclude Include="AnimationSequence.h" />
+    <ClCompile Include="AnimationSequence.cpp" />
   </ItemGroup>
 </Project>

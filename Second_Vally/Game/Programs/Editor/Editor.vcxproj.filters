@@ -2,36 +2,31 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Etc">
-      <UniqueIdentifier>{f8b419b8-37a0-4dc5-bc90-999cbc8809a3}</UniqueIdentifier>
+      <UniqueIdentifier>{e717dc9f-45b6-44b8-aee9-10332ebc3052}</UniqueIdentifier>
     </Filter>
     <Filter Include="Etc\Headers">
-      <UniqueIdentifier>{1386f5c2-c60f-453b-96f5-7cc072ee2c16}</UniqueIdentifier>
+      <UniqueIdentifier>{5405ead1-6988-4f46-80a1-295430e658d5}</UniqueIdentifier>
     </Filter>
     <Filter Include="Etc\Resource">
-      <UniqueIdentifier>{aef78532-91cb-4a24-a250-693bb9dde43c}</UniqueIdentifier>
+      <UniqueIdentifier>{6e6a71a0-d7d5-45e0-b3fd-75c52eb26cde}</UniqueIdentifier>
     </Filter>
     <Filter Include="Main">
-      <UniqueIdentifier>{59C0D76B-5479-5704-879F-B45D0A3D4F10}</UniqueIdentifier>
+      <UniqueIdentifier>{381e12b0-7471-411f-91c3-9db4da05f656}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Editor.h">
-      <Filter>Main</Filter>
-    </ClInclude>
-    <ClInclude Include="targetver.h">
-      <Filter>Etc\Headers</Filter>
-    </ClInclude>
     <ClInclude Include="framework.h">
       <Filter>Etc\Headers</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">
       <Filter>Etc\Headers</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="main.cpp">
+    <ClInclude Include="targetver.h">
+      <Filter>Etc\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor.h">
       <Filter>Main</Filter>
-    </ClCompile>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -45,5 +40,10 @@
     <ResourceCompile Include="Editor.rc">
       <Filter>Etc\Resource</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

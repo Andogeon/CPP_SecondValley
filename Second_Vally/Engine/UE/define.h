@@ -63,19 +63,6 @@ using TCHAR = wchar_t;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define DECLARE_SINGLETON(_UserDefineDataType)      friend class TSingleton<_UserDefineDataType>;   \
                                                     private:                                        \
                                                         _UserDefineDataType() = default;
@@ -90,8 +77,6 @@ using TCHAR = wchar_t;
 #define KEY_REPEAT(_Key)        KEY_CONFIRM(_Key, EKeyState::Repeat)
 #define KEY_RELEASED(_Key)      KEY_CONFIRM(_Key, EKeyState::Released)
 #define KEY_NONE(_Key)          KEY_CONFIRM(_Key, EKeyState::None)
-
-#define PURE = 0
 
 /*
 	#define KEY_PRESSED(_Key)   InputEngineSystem::GetInstance()->IsKeyPressed(_Key)

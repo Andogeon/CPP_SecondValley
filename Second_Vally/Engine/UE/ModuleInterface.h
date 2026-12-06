@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "define.h"
 
@@ -10,4 +10,4 @@ public:
     virtual bool InitializeProject() = 0;
 };
 
-inline constexpr unsigned int GameModuleApiVersion = 0x20004;
+inline constexpr unsigned int GameModuleApiVersion = 0x30007;

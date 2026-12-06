@@ -1,17 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Main">
-      <UniqueIdentifier>{32e1508b-6794-4729-91c8-d9154b4456e6}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Etc">
-      <UniqueIdentifier>{7963fbdc-cf85-4948-9df2-e9828c37848d}</UniqueIdentifier>
+      <UniqueIdentifier>{a7d4f98f-8b83-4f32-8ab7-94382895988b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Etc\Headers">
-      <UniqueIdentifier>{122a0014-26af-46c2-9d49-99d1f32b47ac}</UniqueIdentifier>
+      <UniqueIdentifier>{43b8fc80-0769-42f9-a106-6acf5ff6d1c1}</UniqueIdentifier>
     </Filter>
     <Filter Include="Etc\Resource">
-      <UniqueIdentifier>{361c8910-51fe-4fa0-987d-e0347e5b158e}</UniqueIdentifier>
+      <UniqueIdentifier>{63da55c6-31e7-413a-919e-9fcc0262dd78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main">
+      <UniqueIdentifier>{017263d6-b23d-48bb-920a-40b2a40af39e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -37,13 +37,13 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Main</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
     <ResourceCompile Include="Client.rc">
       <Filter>Etc\Resource</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

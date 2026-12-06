@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "CollisionEngineSystem.h"
 #include "Collider.h"
-#include "CameraEngineSystem.h"
 #include "LevelEngineSystem.h"
 
 #include <algorithm>
@@ -12,7 +11,7 @@
 HRESULT CollisionEngineSystem::Initialize()
 {
 	bCanEverTick = true;
-	bCanEverRender = true;
+	bCanEverRender = false;
 	return S_OK;
 }
 
@@ -52,6 +51,8 @@ void CollisionEngineSystem::Render()
 	{
 		for (const auto& Actor : Level->GetActors(static_cast<EActorGroup>(GroupIndex)))
 		{
+			if (!Actor->IsEnabled() || !GetRenderView().IncludesLayer(Actor->GetLayer()))
+				continue;
 			for (const auto& Component : Actor->GetComponents())
 			{
 				const auto* Collider = dynamic_cast<const UCollider*>(Component.get());
@@ -64,7 +65,7 @@ void CollisionEngineSystem::Render()
 
 				auto Corners = Collider->GetCorners();
 				for (FVector2D& Corner : Corners)
-					Corner = CameraEngineSystem::GetInstance()->GetRenderPos(Corner);
+					Corner = GetRenderView().WorldToClientPoint(Corner);
 				const bool bValidCorners = std::all_of(Corners.begin(), Corners.end(), [](const FVector2D& _Point)
 				{
 					return std::isfinite(_Point.X) && std::isfinite(_Point.Y)
@@ -126,11 +127,11 @@ void CollisionEngineSystem::InspectionOff()
 
 bool CollisionEngineSystem::IsCollision(const UCollider& _Left, const UCollider& _Right)
 {
-	const FVector2D LeftPos = _Left.GetPos();
-	const FVector2D RightPos = _Right.GetPos();
+	const FVector2D LeftPosition = _Left.GetPosition();
+	const FVector2D RightPosition = _Right.GetPosition();
 	const FVector2D LeftScale = _Left.GetScale();
 	const FVector2D RightScale = _Right.GetScale();
-	for (double Value : { LeftPos.X, LeftPos.Y, RightPos.X, RightPos.Y,
+	for (double Value : { LeftPosition.X, LeftPosition.Y, RightPosition.X, RightPosition.Y,
 		LeftScale.X, LeftScale.Y, RightScale.X, RightScale.Y, _Left.GetRotation(), _Right.GetRotation() })
 	{
 		if (!std::isfinite(Value))
@@ -142,7 +143,7 @@ bool CollisionEngineSystem::IsCollision(const UCollider& _Left, const UCollider&
 
 	const auto LeftAxes = _Left.GetAxes();
 	const auto RightAxes = _Right.GetAxes();
-	const FVector2D Delta = RightPos - LeftPos;
+	const FVector2D Delta = RightPosition - LeftPosition;
 	const auto Dot = [](const FVector2D& _A, const FVector2D& _B)
 	{
 		return _A.X * _B.X + _A.Y * _B.Y;

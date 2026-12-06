@@ -17,34 +17,29 @@ UCollider::UCollider()
 	bCanEverTick = false;
 }
 
-AActor* UCollider::GetActor() const
+FVector2D UCollider::GetPosition() const
 {
-	return dynamic_cast<AActor*>(GetOwner());
-}
-
-FVector2D UCollider::GetPos() const
-{
-	const AActor* Actor = GetActor();
-	if (Actor == nullptr)
+	const UTransformComponent* Transform = GetTransform();
+	if (Transform == nullptr)
 		return __Offset;
 
-	const double Radian = std::remainder(Actor->__Rotation, 360.0) * std::numbers::pi / 180.0;
+	const double Radian = std::remainder(Transform->GetRotationZ(), 360.0) * std::numbers::pi / 180.0;
 	const double Cos = std::cos(Radian);
 	const double Sin = std::sin(Radian);
-	return Actor->__Pos + FVector2D(Cos * __Offset.X - Sin * __Offset.Y,
+	return Transform->GetPosition2D() + FVector2D(Cos * __Offset.X - Sin * __Offset.Y,
 		Sin * __Offset.X + Cos * __Offset.Y);
 }
 
 FVector2D UCollider::GetScale() const
 {
-	const AActor* Actor = GetActor();
-	return __bUseActorScale && Actor != nullptr ? Actor->__Scale : __Scale;
+	const UTransformComponent* Transform = GetTransform();
+	return __bUseActorScale && Transform != nullptr ? Transform->GetScale2D() : __Scale;
 }
 
 double UCollider::GetRotation() const
 {
-	const AActor* Actor = GetActor();
-	return (Actor != nullptr ? Actor->__Rotation : 0.0) + __RotationOffset;
+	const UTransformComponent* Transform = GetTransform();
+	return (Transform != nullptr ? Transform->GetRotationZ() : 0.0) + __RotationOffset;
 }
 
 std::array<FVector2D, 2> UCollider::GetAxes() const
@@ -57,7 +52,7 @@ std::array<FVector2D, 2> UCollider::GetAxes() const
 
 std::array<FVector2D, 4> UCollider::GetCorners() const
 {
-	const FVector2D Center = GetPos();
+	const FVector2D Center = GetPosition();
 	const FVector2D Scale = GetScale();
 	const auto Axes = GetAxes();
 	const FVector2D X = Axes[0] * (Scale.X * 0.5);

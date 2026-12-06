@@ -1,9 +1,8 @@
-// Client.cpp : Defines the entry point for the application.
-//
 #include "framework.h"
 #include "Client.h"
 #include "GameModuleAccess.h"
 #include "UE/PathEngineSystem.h"
+#include "UE/InputEngineSystem.h"
 
 #include <filesystem>
 
@@ -63,32 +62,30 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
             FEngineLoop::GetInstance()->Deinitialize();
         });
 
+    if (EngineLoopGuard.Failed())
+        return FALSE;
+
     if (!Modules.LoadGameModule(PathEngineSystem::GetInstance()->GetProjectModuleFile(TEXT("Client"))))
     {
         MessageBoxW(nullptr, TEXT("Failed to load the selected project's game module."), TEXT("UnityEngine"), MB_OK | MB_ICONERROR);
         return FALSE;
     }
 
-    TRAIIPattern_ThreadGuard _ProjectLoopGuard(
-        []
+    TRAIIPattern_ThreadGuard ProjectGuard(
+        []() -> HRESULT
         {
-            HRESULT _Init = S_OK;
-
-            if (!InitializeProject())
-            {
-                _Init = E_FAIL;
-                DeinitializeProject();
-            }
-
-            return _Init;
+            return InitializeProject() ? S_OK : E_FAIL;
         },
         []
         {
             DeinitializeProject();
         });
 
-    if (EngineLoopGuard.Failed() || _ProjectLoopGuard.Failed())
+    if (ProjectGuard.Failed())
+    {
+        DeinitializeProject();
         return FALSE;
+    }
 
     // Main message loop:
 	while (true)
@@ -164,6 +161,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
 
+
    return TRUE;
 }
 
@@ -179,6 +177,9 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 //
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
+    if (message == WM_KEYDOWN || message == WM_KEYUP || message == WM_SYSKEYDOWN ||
+        message == WM_SYSKEYUP || message == WM_KILLFOCUS)
+        InputEngineSystem::GetInstance()->HandleKeyMessage(message, wParam, lParam);
     switch (message)
     {
     case WM_COMMAND:
@@ -193,6 +194,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             default:
                 return DefWindowProc(hWnd, message, wParam, lParam);
             }
+        }
+        break;
+    case WM_PAINT:
+        {
+            PAINTSTRUCT ps;
+            HDC hdc = BeginPaint(hWnd, &ps);
+            // TODO: Add any drawing code that uses hdc here...
+            EndPaint(hWnd, &ps);
         }
         break;
     case WM_DESTROY:

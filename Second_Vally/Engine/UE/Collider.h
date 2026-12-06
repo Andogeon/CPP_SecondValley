@@ -19,8 +19,7 @@ public:
 	UCollider& operator=(UCollider&&) = delete;
 
 	uint64_t GetID() const { return __ID; }
-	AActor* GetActor() const;
-	FVector2D GetPos() const;
+	FVector2D GetPosition() const;
 	FVector2D GetScale() const;
 	double GetRotation() const;
 	double GetRotationOffset() const { return __RotationOffset; }
@@ -31,8 +30,8 @@ public:
 	void SetScale(const FVector2D& _Scale) { __Scale = _Scale; __bUseActorScale = false; }
 	void SetUseActorScale(bool _Enabled) { __bUseActorScale = _Enabled; }
 
-	void SetEnabled(bool _Enabled) { __bEnabled = _Enabled; }
-	bool IsEnabled() const;
+	void SetEnabled(bool _Enabled) override { __bEnabled = _Enabled; }
+	bool IsEnabled() const override;
 
 	size_t GetCollisionCount() const { return __CollisionCount; }
 	bool IsColliding() const { return __CollisionCount != 0; }
