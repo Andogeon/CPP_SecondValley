@@ -1,12 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\\uD3EC\uD405 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\",
-  "Documents": [],
+  "WorkspaceRootPath": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D694771A-A68D-404E-BC7E-A1821B5D0BCE}|Engine\\UE\\UE.vcxproj|D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Engine\\UE\\CameraEngineSystem.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D694771A-A68D-404E-BC7E-A1821B5D0BCE}|Engine\\UE\\UE.vcxproj|solutionrelative:Engine\\UE\\CameraEngineSystem.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CameraEngineSystem.cpp",
+              "DocumentMoniker": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Engine\\UE\\CameraEngineSystem.cpp",
+              "RelativeDocumentMoniker": "Engine\\UE\\CameraEngineSystem.cpp",
+              "ToolTip": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Engine\\UE\\CameraEngineSystem.cpp",
+              "RelativeToolTip": "Engine\\UE\\CameraEngineSystem.cpp",
+              "ViewState": "AgIAAAwAAAAAAAAAAADwvykAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-11T11:53:27.655Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -2,19 +2,11 @@
 #include "ProjectName.h"
 
 #include "Player.h"
-#include "CameraRig.h"
-#include "AnimatedLink.h"
-#include "CustomizableFarmer.h"
-#include "SpriteAnimationSample.h"
-#include "AnimationPit.h"
 #include "UE/CameraComponent.h"
 #include "UE/Collider.h"
-#include "Enemy.h"
-#include "StageBoss.h"
-#include "EnemySpawner.h"
-#include "FormationSpawner.h"
 #include "UE/LevelEngineSystem.h"
 #include "UE/CollisionEngineSystem.h"
+#include "MainCamera.h"
 
 #include <array>
 #include <random>
@@ -28,9 +20,9 @@ namespace
 	{
 		auto* Collision = CollisionEngineSystem::GetInstance();
 		Collision->InspectionOff();
-		Collision->RequestInspection(EActorGroup::Player, EActorGroup::Monster);
+		/*Collision->RequestInspection(EActorGroup::Player, EActorGroup::Monster);
 		Collision->RequestInspection(EActorGroup::Player, EActorGroup::ProjectileEnemy);
-		Collision->RequestInspection(EActorGroup::Monster, EActorGroup::ProjectilePlayer);
+		Collision->RequestInspection(EActorGroup::Monster, EActorGroup::ProjectilePlayer);*/
 	}
 }
 
@@ -45,15 +37,13 @@ bool InitializeProject()
 		{
 			ConfigureCollisionChannels();
 			
+			_Level.SpawnActor<AMainCamera>(EActorGroup::Effect);
 			GProjectPlayer = _Level.SpawnActor<APlayer>(EActorGroup::Player);
-			
-			if (nullptr != GProjectPlayer)
-				GProjectPlayer->GetTransform()->SetPosition2D({ 480.0f, 540.0f });
 
 			return nullptr != GProjectPlayer;
 		});
 
-	return MainLevel != nullptr;
+	return MainLevel != nullptr && LevelManager->OpenLevel(TEXT("MainLevel"));
 }
 
 void DeinitializeProject()

@@ -92,15 +92,21 @@ bool AnimationFrames::BuildGridRange(unsigned int W, unsigned int H, const FGrid
     return true;
 }
 
+// 텍스처의 가로, 세로, 셋팅, 프레임, 에러 메세지
 bool AnimationFrames::BuildGrid(unsigned int W, unsigned int H, const FGridSettings& S,
     std::vector<FAnimationFrame>& Frames, std::string& Error)
 {
     FGridLayout Layout;
-    if (!ResolveGridLayout(W, H, S, Layout, Error)) return false;
+    
+    if (!ResolveGridLayout(W, H, S, Layout, Error)) 
+        return false;
+    
     const auto Total = static_cast<std::int64_t>(Layout.Columns) * Layout.Rows;
     const auto Count = S.AutoCount ? Total - S.StartCell : S.FrameCount;
+    
     if (S.StartCell < 0 || S.StartCell >= Total || Count <= 0 || Count > 4096 || Count > Total - S.StartCell)
     { Error = "Select 1 to 4096 complete cells within the grid."; return false; }
+    
     return BuildGridRange(W, H, Layout, S.StartCell, static_cast<int>(S.StartCell + Count - 1), S.FPS, Frames, Error);
 }
 

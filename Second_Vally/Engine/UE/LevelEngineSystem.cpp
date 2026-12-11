@@ -13,11 +13,13 @@ HRESULT LevelEngineSystem::Initialize()
 void LevelEngineSystem::Deinitialize()
 {
 	EventEngineSystem::GetInstance()->ClearEvents();
+	
 	for (auto& LevelPair : __Levels)
 		LevelPair.second->UnloadRuntimeObjects();
 
 	__CurrentLevel = nullptr;
 	__Levels.clear();
+	
 	EventEngineSystem::GetInstance()->ClearEvents();
 }
 
@@ -149,16 +151,24 @@ const FName& LevelEngineSystem::GetCurrentLevelName() const
 bool LevelEngineSystem::OpenLevelImmediate(const FName& _LevelName)
 {
     ULevel* NextLevel = GetLevel(_LevelName);
-    if (!NextLevel) return false;
-    if (NextLevel == __CurrentLevel) return true;
-    if (__CurrentLevel) __CurrentLevel->UnloadRuntimeObjects();
-    __CurrentLevel = NextLevel;
-    if (!NextLevel->LoadRuntimeObjects())
+    
+	if (!NextLevel) 
+		return false;
+    if (NextLevel == __CurrentLevel) 
+		return true;
+    if (__CurrentLevel) 
+		__CurrentLevel->UnloadRuntimeObjects();
+    
+	__CurrentLevel = NextLevel;
+    
+	if (!NextLevel->LoadRuntimeObjects())
     {
         NextLevel->UnloadRuntimeObjects();
         __CurrentLevel = nullptr;
         return false;
     }
-    NextLevel->Activate();
-    return true;
+    
+	NextLevel->Activate();
+   
+	return true;
 }

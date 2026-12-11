@@ -13,6 +13,7 @@
 enum class EActorGroup : uint8_t
 {
 	Default,
+	Camera,
 	Player,
 	Monster,
 	Effect,

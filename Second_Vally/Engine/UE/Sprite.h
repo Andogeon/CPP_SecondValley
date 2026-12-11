@@ -13,6 +13,7 @@ public:
     const FAnimationFrame& GetFrame() const { return __Frame; }
     std::shared_ptr<Texture> GetTexture() const { return __Texture; }
     bool GetFlipX() const { return __FlipX; }
+    void SetFlipX(bool _Flip) { __FlipX = _Flip; }
 
 private:
     Sprite(std::shared_ptr<Texture> _Texture, const FAnimationFrame& _Frame, bool _FlipX);

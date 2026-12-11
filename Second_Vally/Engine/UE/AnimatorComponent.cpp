@@ -98,42 +98,58 @@ void UAnimatorComponent::RemoveResolver(USpriteResolverComponent* _Resolver)
 
 void UAnimatorComponent::TickComponent(float _DeltaTime)
 {
-    if (!IsEnabled() || !__Playing) return;
+    if (!IsEnabled() || !__Playing) 
+        return;
+    
     if (!__Paused && !__Finished && __PlaybackSpeed > 0.0 && std::isfinite(_DeltaTime) && _DeltaTime > 0.0f)
     {
         const double Duration = __Playing->GetDuration();
         const double Remaining = Duration - __Time;
         const double StepTime = static_cast<double>(_DeltaTime) * __PlaybackSpeed;
+        
         if (__Repeat)
         {
             const double Step = std::fmod(StepTime, Duration);
+            
             __Time = Step >= Remaining ? Step - Remaining : __Time + Step;
-            if (__Time >= Duration) __Time = 0.0;
+            
+            if (__Time >= Duration) 
+                __Time = 0.0;
         }
         else if (StepTime >= Remaining)
         {
             __Time = Duration;
             __Finished = true;
         }
-        else __Time += StepTime;
+        else 
+            __Time += StepTime;
     }
+    
     // A wardrobe override is visible even while playback is paused or finished.
     Evaluate();
 }
 
 void UAnimatorComponent::Seek(double _Time)
 {
-    if (!__Playing || !std::isfinite(_Time)) return;
+    if (!__Playing || !std::isfinite(_Time)) 
+        return;
+    
     const double Duration = __Playing->GetDuration();
+    
     __Time = std::clamp(_Time, 0.0, Duration);
+    
     __Finished = !__Repeat && __Time >= Duration;
+    
     Evaluate();
 }
 
 bool UAnimatorComponent::SetPlaybackSpeed(double _Speed)
 {
-    if (!std::isfinite(_Speed) || _Speed < 0.0 || _Speed > 16.0) return false;
+    if (!std::isfinite(_Speed) || _Speed < 0.0 || _Speed > 16.0) 
+        return false;
+    
     __PlaybackSpeed = _Speed;
+    
     return true;
 }
 
@@ -145,17 +161,26 @@ void UAnimatorComponent::SetRepeat(bool _Repeat)
 
 void UAnimatorComponent::Evaluate()
 {
-    if (!__Playing) return;
+    if (!__Playing) 
+        return;
+    
     __FrameIndex = __Playing->SampleFrameIndex(__Time);
+    
     const auto& Key = __Playing->GetFrames()[__FrameIndex];
-    if (__Renderer) __Renderer->SetSprite(Key.__Sprite);
+    
+    if (__Renderer) 
+        __Renderer->SetSprite(Key.__Sprite);
+    
     for (auto* Resolver : __Resolvers)
         if (Resolver && Resolver->IsEnabled()) Resolver->SetLabel(Key.__Label);
 }
 
 void UAnimatorComponent::ClearOutput()
 {
-    if (__Renderer) __Renderer->SetSprite(nullptr);
+    if (__Renderer) 
+        __Renderer->SetSprite(nullptr);
+    
     for (auto* Resolver : __Resolvers)
-        if (Resolver) Resolver->SetLabel({});
+        if (Resolver) 
+            Resolver->SetLabel({});
 }

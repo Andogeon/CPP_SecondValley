@@ -4,6 +4,7 @@
 
 #include <Windows.h>
 #include <string>
+#include <array>
 
 #include "UE/InputEngineSystem.h"
 #include "UE/LevelEngineSystem.h"
@@ -14,3 +15,7 @@
 #include "UE/define.h"
 #include "UE/Collider.h"
 #include "UE/TransformComponent.h"
+
+#include "Define.h"
+#include "Struct.h"
+#include "Enum.h"

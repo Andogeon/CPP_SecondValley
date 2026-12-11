@@ -57,6 +57,6 @@ void UEngine::Render()
 	for (auto EngineSystem : __vecEngineSystems)
 	{
 		if (EngineSystem->IsRenderable())
-		EngineSystem->Render();
+			EngineSystem->Render();
 	}
 }

@@ -8,7 +8,9 @@ bool FAnimationFrame::IsValid(unsigned int _TextureWidth, unsigned int _TextureH
     const double Height = static_cast<double>(__Source.bottom) - __Source.top;
     const double Values[] = { __OriginalSize.X, __OriginalSize.Y, __TrimOffset.X, __TrimOffset.Y,
         __Pivot.X, __Pivot.Y, __Offset.X, __Offset.Y, __Duration };
+    
     for (double Value : Values) if (!std::isfinite(Value)) return false;
+    
     return Width > 0 && Height > 0 && __Source.left >= 0 && __Source.top >= 0 &&
         static_cast<unsigned int>(__Source.right) <= _TextureWidth &&
         static_cast<unsigned int>(__Source.bottom) <= _TextureHeight &&

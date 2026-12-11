@@ -35,6 +35,30 @@
     <Filter Include="Resource\Texture">
       <UniqueIdentifier>{90a74000-f2ca-4942-90ae-c5cd41be8d3b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="SecondVally\Define">
+      <UniqueIdentifier>{5d80f308-0f94-4ecd-977e-4a7e1f54094d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Camera">
+      <UniqueIdentifier>{685248a2-fa0e-4534-8c32-83ab25455305}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Define\Enum">
+      <UniqueIdentifier>{eb530b65-eec1-46cb-a6e2-523d996fc516}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Define\Struct">
+      <UniqueIdentifier>{b43f07fa-7dbd-4e7b-98a8-d366492e235e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Animation">
+      <UniqueIdentifier>{7c9b2fbf-5e15-4b3f-889c-a0521309e285}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Animation Part">
+      <UniqueIdentifier>{36c2f241-11a5-4981-8d1b-1036acbedd71}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player\Body">
+      <UniqueIdentifier>{b0f5ad09-09fa-4ee8-b7cf-8aaf24ba4202}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player\Hand">
+      <UniqueIdentifier>{c28e5b2d-9205-42c6-adbf-0427b2df1fb5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="ProjectName.uproject" />
@@ -52,6 +76,27 @@
     <ClInclude Include="framework.h">
       <Filter>DllMain\Etc</Filter>
     </ClInclude>
+    <ClInclude Include="MainCamera.h">
+      <Filter>SecondVally\Actor\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Struct.h">
+      <Filter>SecondVally\Define\Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Define.h">
+      <Filter>SecondVally\Define</Filter>
+    </ClInclude>
+    <ClInclude Include="Enum.h">
+      <Filter>SecondVally\Define\Enum</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationPart.h">
+      <Filter>Animation Part</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerBody.h">
+      <Filter>SecondVally\Actor\Player\Body</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerHand.h">
+      <Filter>SecondVally\Actor\Player\Hand</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Player.cpp">
@@ -68,6 +113,18 @@
     </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>DllMain\Pch</Filter>
+    </ClCompile>
+    <ClCompile Include="MainCamera.cpp">
+      <Filter>SecondVally\Actor\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimationPart.cpp">
+      <Filter>Animation Part</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerBody.cpp">
+      <Filter>SecondVally\Actor\Player\Body</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerHand.cpp">
+      <Filter>SecondVally\Actor\Player\Hand</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

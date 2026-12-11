@@ -159,13 +159,22 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="AnimationPart.h" />
+    <ClInclude Include="Define.h" />
+    <ClInclude Include="Enum.h" />
+    <ClInclude Include="MainCamera.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerBody.h" />
+    <ClInclude Include="PlayerHand.h" />
     <ClInclude Include="ProjectName.h" />
+    <ClInclude Include="Struct.h" />
     <None Include="ProjectName.uproject" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AnimationPart.cpp" />
+    <ClCompile Include="MainCamera.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -174,6 +183,8 @@
     </ClCompile>
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerBody.cpp" />
+    <ClCompile Include="PlayerHand.cpp" />
     <ClCompile Include="ProjectName.cpp" />
   </ItemGroup>
   <ItemGroup>
