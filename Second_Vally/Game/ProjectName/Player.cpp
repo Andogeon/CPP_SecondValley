@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "PlayerBody.h"
 #include "PlayerHand.h"
+#include "PlayerHair.h"
 
 APlayer::APlayer()
 {
@@ -101,18 +102,35 @@ void APlayer::Initialize()
 	// 몸체, 팔 애니메이션 부위를 조정하기 객체를 생성한다.
 	__PlayerAniParts[ePART_TYPE::BODY] = std::make_unique<APlayerBody>(this);
 	__PlayerAniParts[ePART_TYPE::HAND] = std::make_unique<APlayerHand>(this);
+	__PlayerAniParts[ePART_TYPE::HAIR] = std::make_unique<APlayerHair>(this, dynamic_cast<APlayerBody*>(__PlayerAniParts[ePART_TYPE::BODY].get()));
 }
 
 void APlayer::InitializeAnimation()
 {
 	// 애니메이션의 적용할 텍스처를 불러온다.. -> 머테리얼을 통해 텍스처 생성이 아닌 다이렉트 경로로 텍스처를 만든다.
 	std::shared_ptr<Texture> _FarmerTexture = ResourceEngineSystem::GetInstance()->LoadTexture(TEXT("Num/Characters/Farmer/farmer_base"));
+	std::shared_ptr<Texture> _HairTexture = ResourceEngineSystem::GetInstance()->LoadTexture(TEXT("Num/Characters/Farmer/hairstyles"));
+	std::shared_ptr<Texture> _HairColorTexture = ResourceEngineSystem::GetInstance()->LoadTexture(TEXT("Num/Characters/Farmer/skinColors"));
 
 	std::string _StateString = GetStateString();
 
 	for (int i = 0; i < PART_COUNT; ++i)
 	{
-		__PlayerAniParts[i]->LoadAnimation(_FarmerTexture);
+		ePART_TYPE _ePartType = (ePART_TYPE)i;
+
+		switch (_ePartType)
+		{
+		case ePART_TYPE::BODY:
+		case ePART_TYPE::HAND:
+			__PlayerAniParts[i]->LoadAnimation(_FarmerTexture);
+			break;
+		case ePART_TYPE::HAIR:
+			APlayerHair* _PlayerHair = dynamic_cast<APlayerHair*>(__PlayerAniParts[i].get());
+			_PlayerHair->CreateHairColorTexture(_HairColorTexture.get());
+			_PlayerHair->LoadAnimation(_HairTexture);
+			break;
+		}
+
 		__PlayerAniParts[i]->Play(_StateString);
 	}
 }

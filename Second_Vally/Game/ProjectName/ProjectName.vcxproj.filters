@@ -47,17 +47,23 @@
     <Filter Include="SecondVally\Define\Struct">
       <UniqueIdentifier>{b43f07fa-7dbd-4e7b-98a8-d366492e235e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Animation">
-      <UniqueIdentifier>{7c9b2fbf-5e15-4b3f-889c-a0521309e285}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Animation Part">
-      <UniqueIdentifier>{36c2f241-11a5-4981-8d1b-1036acbedd71}</UniqueIdentifier>
-    </Filter>
     <Filter Include="SecondVally\Actor\Player\Body">
       <UniqueIdentifier>{b0f5ad09-09fa-4ee8-b7cf-8aaf24ba4202}</UniqueIdentifier>
     </Filter>
     <Filter Include="SecondVally\Actor\Player\Hand">
       <UniqueIdentifier>{c28e5b2d-9205-42c6-adbf-0427b2df1fb5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player\Hair">
+      <UniqueIdentifier>{d045b2c9-0a3f-4e74-8596-f0c2d74247f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Animation">
+      <UniqueIdentifier>{7c9b2fbf-5e15-4b3f-889c-a0521309e285}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Animation\Animation Part">
+      <UniqueIdentifier>{36c2f241-11a5-4981-8d1b-1036acbedd71}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Animation\Animation Creator">
+      <UniqueIdentifier>{882361f5-83d2-4b77-bcf9-791735874d69}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -89,13 +95,19 @@
       <Filter>SecondVally\Define\Enum</Filter>
     </ClInclude>
     <ClInclude Include="AnimationPart.h">
-      <Filter>Animation Part</Filter>
+      <Filter>SecondVally\Animation\Animation Part</Filter>
     </ClInclude>
     <ClInclude Include="PlayerBody.h">
       <Filter>SecondVally\Actor\Player\Body</Filter>
     </ClInclude>
     <ClInclude Include="PlayerHand.h">
       <Filter>SecondVally\Actor\Player\Hand</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerHair.h">
+      <Filter>SecondVally\Actor\Player\Hair</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationCreator.h">
+      <Filter>SecondVally\Animation\Animation Creator</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -118,13 +130,19 @@
       <Filter>SecondVally\Actor\Camera</Filter>
     </ClCompile>
     <ClCompile Include="AnimationPart.cpp">
-      <Filter>Animation Part</Filter>
+      <Filter>SecondVally\Animation\Animation Part</Filter>
     </ClCompile>
     <ClCompile Include="PlayerBody.cpp">
       <Filter>SecondVally\Actor\Player\Body</Filter>
     </ClCompile>
     <ClCompile Include="PlayerHand.cpp">
       <Filter>SecondVally\Actor\Player\Hand</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerHair.cpp">
+      <Filter>SecondVally\Actor\Player\Hair</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimationCreator.cpp">
+      <Filter>SecondVally\Animation\Animation Creator</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

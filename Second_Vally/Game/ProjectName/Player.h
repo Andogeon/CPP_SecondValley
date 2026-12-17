@@ -24,30 +24,30 @@ public:
 	virtual ~APlayer() override;
 
 protected:
-	virtual void	Tick(float _DeltaTime) override;
-	virtual void	TG_PostUpdateWork(float _DeltaTime) override;
-	virtual void	Render() override;
+	virtual void		Tick(float _DeltaTime) override;
+	virtual void		TG_PostUpdateWork(float _DeltaTime) override;
+	virtual void		Render() override;
 
 public:
-	virtual void	OnCollisionEnter(UCollider* _Other) override;
-	virtual void	OnCollisionStay(UCollider* _Other) override;
-	virtual void	OnCollisionExit(UCollider* _Other) override;
+	virtual void		OnCollisionEnter(UCollider* _Other) override;
+	virtual void		OnCollisionStay(UCollider* _Other) override;
+	virtual void		OnCollisionExit(UCollider* _Other) override;
 
 public:
-	APlayer::eState	GetState() { return __State; }
-	std::string		GetStateString();
+	APlayer::eState		GetState() { return __State; }
+	std::string			GetStateString();
 	
 private:
-	void			Initialize();
-	void			InitializeAnimation();
+	void				Initialize();
+	void				InitializeAnimation();
 	
 private:
-	void			Tick_Animator(float _DeltaTime);
-	void			PlayAnimation();
-	APlayer::eState	GetDirection_Idle();
+	void				Tick_Animator(float _DeltaTime);
+	void				PlayAnimation();
+	APlayer::eState		GetDirection_Idle();
 
 private:
-	std::array<std::unique_ptr<AAnimationPart>, 2> __PlayerAniParts;
+	std::array<std::unique_ptr<AAnimationPart>, PART_COUNT> __PlayerAniParts;
 
 private:
 	const float						__MoveSpeed = 300.0f;

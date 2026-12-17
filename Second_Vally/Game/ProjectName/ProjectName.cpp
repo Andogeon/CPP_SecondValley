@@ -37,7 +37,7 @@ bool InitializeProject()
 		{
 			ConfigureCollisionChannels();
 			
-			_Level.SpawnActor<AMainCamera>(EActorGroup::Effect);
+			AMainCamera* _MainCamera = _Level.SpawnActor<AMainCamera>(EActorGroup::Effect);
 			GProjectPlayer = _Level.SpawnActor<APlayer>(EActorGroup::Player);
 
 			return nullptr != GProjectPlayer;

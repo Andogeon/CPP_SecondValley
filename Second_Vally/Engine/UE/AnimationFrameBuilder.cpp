@@ -40,17 +40,25 @@ namespace
 bool AnimationFrames::ResolveGridLayout(unsigned int W, unsigned int H, const FGridSettings& S,
     FGridLayout& Layout, std::string& Error)
 {
-    if (!ValidImage(W, H) || S.CellWidth <= 0 || S.CellHeight <= 0 ||
-        S.MarginX < 0 || S.MarginY < 0 || S.SpacingX < 0 || S.SpacingY < 0)
-    { Error = "Invalid image, cell size, margin or spacing."; return false; }
+    if (!ValidImage(W, H) || S.CellWidth <= 0 || S.CellHeight <= 0 || S.MarginX < 0 || S.MarginY < 0 || S.SpacingX < 0 || S.SpacingY < 0)
+    { 
+        Error = "Invalid image, cell size, margin or spacing."; 
+        return false; 
+    }
+    
     const auto UsableW = static_cast<std::int64_t>(W) - S.MarginX;
     const auto UsableH = static_cast<std::int64_t>(H) - S.MarginY;
     const auto Columns = UsableW >= S.CellWidth ? 1 + (UsableW - S.CellWidth) /
         (static_cast<std::int64_t>(S.CellWidth) + S.SpacingX) : 0;
     const auto Rows = UsableH >= S.CellHeight ? 1 + (UsableH - S.CellHeight) /
         (static_cast<std::int64_t>(S.CellHeight) + S.SpacingY) : 0;
+    
     if (!Columns || !Rows)
-    { Error = "No complete grid cell fits in the image."; return false; }
+    { 
+        Error = "No complete grid cell fits in the image."; 
+        return false; 
+    }
+    
     Layout = { static_cast<int>(Columns), static_cast<int>(Rows), S.CellWidth, S.CellHeight,
         S.MarginX, S.MarginY, S.SpacingX, S.SpacingY };
     Error.clear();
@@ -74,19 +82,31 @@ bool AnimationFrames::BuildGridRange(unsigned int W, unsigned int H, const FGrid
     int StartIndex, int EndIndex, double FPS, std::vector<FAnimationFrame>& Frames, std::string& Error)
 {
     if (!ValidLayout(W, H, L) || !ValidFPS(FPS))
-    { Error = "Invalid grid layout or FPS (0.1 to 240)."; return false; }
+    { 
+        Error = "Invalid grid layout or FPS (0.1 to 240)."; 
+        return false; 
+    }
+    
     const auto Start = static_cast<std::int64_t>((std::min)(StartIndex, EndIndex));
     const auto End = static_cast<std::int64_t>((std::max)(StartIndex, EndIndex));
     const auto Total = static_cast<std::int64_t>(L.Columns) * L.Rows;
+    
     if (Start < 0 || End >= Total || End - Start + 1 > 4096)
-    { Error = "Select an inclusive range of 1 to 4096 cells within the grid."; return false; }
+    { 
+        Error = "Select an inclusive range of 1 to 4096 cells within the grid."; 
+        return false; 
+    }
+    
     std::vector<FAnimationFrame> Result;
     Result.reserve(static_cast<size_t>(End - Start + 1));
+    
     const auto StepX = static_cast<std::int64_t>(L.CellWidth) + L.SpacingX;
     const auto StepY = static_cast<std::int64_t>(L.CellHeight) + L.SpacingY;
+    
     for (auto Index = Start; Index <= End; ++Index)
         Result.push_back(Cell(L.MarginX + (Index % L.Columns) * StepX,
             L.MarginY + (Index / L.Columns) * StepY, L.CellWidth, L.CellHeight, FPS));
+    
     Frames = std::move(Result);
     Error.clear();
     return true;
@@ -105,7 +125,10 @@ bool AnimationFrames::BuildGrid(unsigned int W, unsigned int H, const FGridSetti
     const auto Count = S.AutoCount ? Total - S.StartCell : S.FrameCount;
     
     if (S.StartCell < 0 || S.StartCell >= Total || Count <= 0 || Count > 4096 || Count > Total - S.StartCell)
-    { Error = "Select 1 to 4096 complete cells within the grid."; return false; }
+    { 
+        Error = "Select 1 to 4096 complete cells within the grid."; 
+        return false; 
+    }
     
     return BuildGridRange(W, H, Layout, S.StartCell, static_cast<int>(S.StartCell + Count - 1), S.FPS, Frames, Error);
 }
@@ -114,14 +137,26 @@ bool AnimationFrames::BuildCountGrid(unsigned int W, unsigned int H, const FCoun
     std::vector<FAnimationFrame>& Frames, std::string& Error)
 {
     FGridLayout Layout;
-    if (!ResolveCountGridLayout(W, H, S, Layout, Error)) return false;
+    
+    if (!ResolveCountGridLayout(W, H, S, Layout, Error)) 
+        return false;
+    
     if (S.Row < 1 || S.Row > S.Rows || S.StartColumn < 1 || S.StartColumn > S.Columns)
-    { Error = "Row and start column are one-based and must be inside the grid."; return false; }
+    { 
+        Error = "Row and start column are one-based and must be inside the grid."; 
+        return false; 
+    }
     const int Remaining = S.Columns - S.StartColumn + 1;
     const int Count = S.ToRowEnd ? Remaining : S.FrameCount;
+    
     if (Count <= 0 || Count > 4096 || Count > Remaining)
-    { Error = "Select 1 to 4096 frames within the requested row."; return false; }
+    { 
+        Error = "Select 1 to 4096 frames within the requested row."; 
+        return false; 
+    }
+    
     const int Start = (S.Row - 1) * S.Columns + S.StartColumn - 1;
+    
     return BuildGridRange(W, H, Layout, Start, Start + Count - 1, S.FPS, Frames, Error);
 }
 
@@ -130,15 +165,25 @@ bool AnimationFrames::BuildStrip(unsigned int W, unsigned int H, const FStripSet
 {
     if (!ValidImage(W, H) || !ValidFPS(S.FPS) || S.CellWidth <= 0 || S.CellHeight <= 0 ||
         S.StartX < 0 || S.StartY < 0 || S.FrameCount <= 0 || S.FrameCount > 4096)
-    { Error = "Invalid image, strip coordinates, frame count (1 to 4096) or FPS (0.1 to 240)."; return false; }
+    { 
+        Error = "Invalid image, strip coordinates, frame count (1 to 4096) or FPS (0.1 to 240)."; 
+        return false; 
+    }
+    
     std::vector<FAnimationFrame> Result;
     Result.reserve(S.FrameCount);
+    
     for (std::int64_t Index = 0; Index < S.FrameCount; ++Index)
     {
         const auto X = S.StartX + Index * static_cast<std::int64_t>(S.StepX);
         const auto Y = S.StartY + Index * static_cast<std::int64_t>(S.StepY);
+        
         if (X < 0 || Y < 0 || X + S.CellWidth > W || Y + S.CellHeight > H)
-        { Error = "Strip frame " + std::to_string(Index) + " lies outside the image."; return false; }
+        { 
+            Error = "Strip frame " + std::to_string(Index) + " lies outside the image."; 
+            return false; 
+        }
+        
         Result.push_back(Cell(X, Y, S.CellWidth, S.CellHeight, S.FPS));
     }
     Frames = std::move(Result);

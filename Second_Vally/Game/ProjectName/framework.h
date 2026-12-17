@@ -5,6 +5,7 @@
 #include <Windows.h>
 #include <string>
 #include <array>
+#include <vector>
 
 #include "UE/InputEngineSystem.h"
 #include "UE/LevelEngineSystem.h"

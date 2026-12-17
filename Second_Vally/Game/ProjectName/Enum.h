@@ -3,5 +3,6 @@
 enum ePART_TYPE
 {
 	BODY,
-	HAND
+	HAND,
+	HAIR
 };

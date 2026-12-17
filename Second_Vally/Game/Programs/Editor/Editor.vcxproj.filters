@@ -13,6 +13,9 @@
     <Filter Include="Main">
       <UniqueIdentifier>{381e12b0-7471-411f-91c3-9db4da05f656}</UniqueIdentifier>
     </Filter>
+    <Filter Include="IMGUI">
+      <UniqueIdentifier>{a1458c6d-57d2-4e99-bd24-86176c63d0a9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">

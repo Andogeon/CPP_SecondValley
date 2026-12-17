@@ -15,8 +15,5 @@ public:
 	virtual void LoadAnimation(std::shared_ptr<class Texture> _Texture) override;
 	virtual void Tick_Part(float _DetlaTime) override;
 	virtual void Play(std::string _PlayName) override;
-
-private:
-	float _TimeAcc = 0.0f;
 };
 

@@ -69,11 +69,7 @@ bool USpriteRendererComponent::Render() const
     
     const auto& Frame = __Sprite->GetFrame();
     const auto& View = Actor->GetRenderView();
-    
-    /*if (!std::isfinite(Actor->GetTransform()->GetRotationZ()) || !std::isfinite(View.Rotation) ||
-        !std::isfinite(View.PixelsPerUnit) || View.PixelsPerUnit <= 0.0)
-        return false;*/
-
+   
     if (!View.bValid || !std::isfinite(Actor->GetTransform()->GetRotationZ()) || !std::isfinite(View.Rotation) || 
         !std::isfinite(View.PixelsPerUnit) || View.PixelsPerUnit <= 0.0) 
         return false;

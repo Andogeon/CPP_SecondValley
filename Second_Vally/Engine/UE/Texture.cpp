@@ -212,11 +212,16 @@ unsigned int Texture::GetHeight() const
 
 bool Texture::TryGetPixel(unsigned int _X, unsigned int _Y, std::uint32_t& _ARGB) const
 {
-    if (!__Implementation->__Bitmap || _X >= GetWidth() || _Y >= GetHeight()) return false;
+    if (!__Implementation->__Bitmap || _X >= GetWidth() || _Y >= GetHeight()) 
+        return false;
+    
     Gdiplus::Color Color;
+    
     if (__Implementation->__Bitmap->GetPixel(static_cast<INT>(_X), static_cast<INT>(_Y), &Color) != Gdiplus::Ok)
         return false;
+    
     _ARGB = Color.GetValue();
+    
     return true;
 }
 

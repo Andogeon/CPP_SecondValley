@@ -38,6 +38,7 @@ void CameraEngineSystem::SetTargetSize(const FVector2D& _Size)
 FVector2D CameraEngineSystem::GetTargetSize() const
 {
 	const POINT Resolution = FEngineLoop::GetInstance()->GetResolution();
+	
 	return Resolution.x > 0 && Resolution.y > 0 ? FVector2D(Resolution.x, Resolution.y) : __TargetSize;
 }
 

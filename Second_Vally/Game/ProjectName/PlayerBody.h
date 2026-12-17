@@ -4,6 +4,8 @@
 
 class APlayerBody final : public AAnimationPart
 {
+	friend class APlayerHair;
+
 private:
 	APlayerBody() = default;
 
