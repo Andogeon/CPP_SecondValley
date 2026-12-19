@@ -19,101 +19,49 @@ void APlayerHair::LoadAnimation(std::shared_ptr<class Texture> _Texture)
 {
 	__PartRenderer->SetTint(__vecHairColors[0]);
 
-
 	AnimationFrames::FStripSettings _StripSetting;
 	ZeroMemory(&_StripSetting, sizeof(AnimationFrames::FStripSettings));
+	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20, _StripSetting.FPS = 10;
 
-	// 기본 헤어 스타일 위, 아래, 왼쪽, 오른쪽 애니메이션 클립 생성
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10;
+	const int _HairWidth = 16, _HairHeight = 32;
 
-	auto _DefaultDownCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("DEFAULT_D", _DefaultDownCilp);
+	for (auto i = 0; i < eHairType::HAIR_COUNT; ++i)
+	{
+		const char _szDirection[] = {'D', 'U', 'L', 'R'};
 
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartY = 16 * 4;
+		for (int j = 0; j < sizeof(_szDirection) / sizeof(char); ++j)
+		{
+			bool _bIsFlipX = false;
 
-	auto _DefaultUpCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("DEFAULT_U", _DefaultUpCilp);
+			const std::string __strHairTypeName = GetStringHairType(static_cast<eHairType>(i)) + _szDirection[j];
 
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 7, _StripSetting.StartY = 16 * 2;
-	
-	auto _DefaultLeftCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f), true);
-	__PartAnimator->AddClip("DEFAULT_L", _DefaultLeftCilp);
+			int _WidthIndex = i % 8, _iHeightIndex = (i / 8 > 0) ? (i / 8) + 2 : i / 8;
 
-	auto _DefaultRightCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("DEFAULT_R", _DefaultRightCilp);
+			switch (_szDirection[j])
+			{
+			case 'D':
+				_StripSetting.StartX = _WidthIndex * _HairWidth;
+				_StripSetting.StartY = _iHeightIndex * _HairHeight;
+				break;
+			case 'U':
+				_StripSetting.StartX = _WidthIndex * _HairWidth;
+				_StripSetting.StartY = _HairHeight * (_iHeightIndex + 2);
+				break;
+			case 'L':
+				_StripSetting.StartX = _WidthIndex * _HairWidth;
+				_StripSetting.StartY = _HairHeight * (_iHeightIndex + 1);
+				_bIsFlipX = !_bIsFlipX;
+				break;
+			case 'R':
+				_StripSetting.StartX = _WidthIndex * _HairWidth;
+				_StripSetting.StartY = _HairHeight * (_iHeightIndex + 1);
+				break;
+			}
 
-
-
-	// 가르마 헤어 스타일 위, 아래, 왼쪽, 오른쪽 애니메이션 클립 생성
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartX = 16, _StripSetting.StartY = 0;
-
-	auto _GaleumaDownCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("GALEUMA_D", _GaleumaDownCilp);
-
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartY = 16 * 4;
-
-	auto _GaleumaUpCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("GALEUMA_U", _GaleumaUpCilp);
-
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartY = 16 * 2;
-
-	auto _GaleumaLeftCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f), true);
-	__PartAnimator->AddClip("GALEUMA_L", _GaleumaLeftCilp);
-
-	auto _GaleumaRightCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("GALEUMA_R", _GaleumaRightCilp);
-
-
-	// 포마드 헤어 스타일 위, 아래, 왼쪽, 오른쪽 애니메이션 클립 생성
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartX = 16 * 2, _StripSetting.StartY = 0;
-
-	auto _PomadeDownCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("POMADE_D", _PomadeDownCilp);
-
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartY = 16 * 4;
-
-	auto _PomadeUpCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("POMADE_U", _PomadeUpCilp);
-
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartY = 16 * 2;
-
-	auto _PomadeLeftCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f), true);
-	__PartAnimator->AddClip("POMADE_L", _PomadeLeftCilp);
-
-	auto _PomadeRightCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("POMADE_R", _PomadeRightCilp);
-
-
-	// 아프로 헤어 스타일 위, 아래, 왼쪽, 오른쪽 애니메이션 클립 생성
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartX = 16 * 3, _StripSetting.StartY = 0;
-
-	auto _AfroDownCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("AFRO_D", _AfroDownCilp);
-
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartY = 16 * 4;
-
-	auto _AfroUpCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("AFRO_U", _AfroUpCilp);
-
-	_StripSetting.FrameCount = 1, _StripSetting.CellWidth = 16, _StripSetting.CellHeight = 20;
-	_StripSetting.FPS = 10, _StripSetting.StartY = 16 * 2;
-
-	auto _AfroLeftCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f), true);
-	__PartAnimator->AddClip("AFRO_L", _AfroLeftCilp);
-
-	auto _AfroRightCilp = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f));
-	__PartAnimator->AddClip("AFRO_R", _AfroRightCilp);
+			auto _HairClip = __AnimationCreator.CreateStripAnimationCilp(_Texture, _StripSetting, FVector2D(0.5f, 0.5f), _bIsFlipX);
+			__PartAnimator->AddClip(__strHairTypeName, _HairClip);
+		}
+	}
 }
 
 void APlayerHair::Tick_Part(float _DetlaTime)
@@ -137,25 +85,12 @@ void APlayerHair::Tick_Part(float _DetlaTime)
 	case APlayer::eState::U_IDLE:
 		__PartRenderer->SetWorldOffset(FVector2D(0.0f, -35.0f));
 		break;
-	case APlayer::eState::L_RUN: case APlayer::eState::R_RUN:
+	case APlayer::eState::L_RUN: 
+	case APlayer::eState::R_RUN:
 	{
 		size_t _iFrameCount = __PlayerBody->PlayAniClip_FrameCount();
-
-		switch (_iFrameCount)
-		{
-		case 0:
-			__PartRenderer->SetWorldOffset(FVector2D(0.0f, -30.0f));
-			break;
-		case 1:
-			__PartRenderer->SetWorldOffset(FVector2D(0.0f, -25.7f));
-			break;
-		case 2:
-			__PartRenderer->SetWorldOffset(FVector2D(0.0f, -30.0f));
-			break;
-		case 3:
-			__PartRenderer->SetWorldOffset(FVector2D(0.0f, -25.7f));
-			break;
-		}
+		
+		(_iFrameCount % 2 == 0) ? __PartRenderer->SetWorldOffset(FVector2D(0.0f, -30.0f)) : __PartRenderer->SetWorldOffset(FVector2D(0.0f, -25.7f));
 	}
 	break;
 	case APlayer::eState::D_RUN:
@@ -169,7 +104,7 @@ void APlayerHair::Tick_Part(float _DetlaTime)
 
 void APlayerHair::Play(std::string _PlayName)
 {
-	std::string _AniPlayName = GetStringHairType() + GetStringDireciton(_PlayName);
+	std::string _AniPlayName = GetStringHairType(__eHairType) + GetStringDireciton(_PlayName);
 
 	__PartAnimator->Play(_AniPlayName);
 }
@@ -193,11 +128,11 @@ void APlayerHair::CreateHairColorTexture(Texture* _ColorTexture)
 	}
 }
 
-std::string APlayerHair::GetStringHairType()
+std::string APlayerHair::GetStringHairType(eHairType _eHairTpye)
 {
 	std::string _StrHairName;
 
-	switch (__eHairType)
+	switch (_eHairTpye)
 	{
 	case eHairType::DEFAULT:
 		_StrHairName = std::string("DEFAULT_");
@@ -210,6 +145,42 @@ std::string APlayerHair::GetStringHairType()
 		break;
 	case eHairType::AFRO:
 		_StrHairName = std::string("AFRO_");
+		break;
+	case eHairType::WOLF:
+		_StrHairName = std::string("WOLF_");
+		break;
+	case eHairType::SIDESWEEP:
+		_StrHairName = std::string("SIDESWEEP_");
+		break;
+	case eHairType::MULLET:
+		_StrHairName = std::string("MULLET_");
+		break;
+	case eHairType::CROPHAIR:
+		_StrHairName = std::string("CROPHAIR_");
+		break;
+	case eHairType::SPIKY:
+		_StrHairName = std::string("SPIKY_");
+		break;
+	case eHairType::MOHAWK:
+		_StrHairName = std::string("MOHAWK_");
+		break;
+	case eHairType::MESSY:
+		_StrHairName = std::string("MESSY_");
+		break;
+	case eHairType::TWINTAIL:
+		_StrHairName = std::string("TWINTAIL_");
+		break;
+	case eHairType::BOB:
+		_StrHairName = std::string("BOB_");
+		break;
+	case eHairType::QUIFF:
+		_StrHairName = std::string("QUIFF_");
+		break;
+	case eHairType::BUZZ:
+		_StrHairName = std::string("BUZZ_");
+		break;
+	case eHairType::SHAG:
+		_StrHairName = std::string("SHAG_");
 		break;
 	}
 

@@ -5,10 +5,12 @@
 
 enum eHairType
 {
-	DEFAULT,
-	GALEUMA,
-	POMADE,
-	AFRO
+	DEFAULT, GALEUMA, POMADE,
+	AFRO, WOLF, SIDESWEEP,
+	MULLET, CROPHAIR, SPIKY,
+	MOHAWK, MESSY, TWINTAIL,  
+	BOB, QUIFF, BUZZ, SHAG,
+	HAIR_COUNT
 };
 
 class APlayerHair final : public AAnimationPart
@@ -31,11 +33,11 @@ public:
 	void			CreateHairColorTexture(class Texture* _ColorTexture);
 
 private:
-	std::string		GetStringHairType();
+	std::string		GetStringHairType(eHairType _eHairTpye);
 	std::string		GetStringDireciton(std::string _PlayName);
 
 private:
-	eHairType				__eHairType = eHairType::DEFAULT;
+	eHairType				__eHairType = eHairType::SHAG;
 	std::vector<COLORREF>	__vecHairColors;
 
 private:
