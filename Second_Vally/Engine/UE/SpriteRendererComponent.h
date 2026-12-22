@@ -10,15 +10,28 @@
 
 class Sprite;
 
+struct FSpriteWorldGeometry
+{
+    FVector2D Center = { 0.0, 0.0 };
+    FVector2D Size = { 0.0, 0.0 };
+    double Rotation = 0.0;
+    bool FlipX = false;
+};
+
 class ENGINE_API USpriteRendererComponent final : public UActorComponent
 {
 public:
     USpriteRendererComponent();
+    std::unique_ptr<UActorComponent> CreatePlayInstance() const override;
+    void CopyPlayStateTo(UActorComponent& _Target, FPlayCloneContext& _Context) const override;
+    DECLARE_DUPLICATE(USpriteRendererComponent)
     void SetSprite(std::shared_ptr<const Sprite> _Sprite) { __Sprite = std::move(_Sprite); }
     const std::shared_ptr<const Sprite>& GetSprite() const { return __Sprite; }
     bool SetPixelScale(double _Scale);
     double GetPixelScale() const { return __PixelScale; }
     bool SetPivot(const FVector2D& _Pivot);
+    bool OverridesPivot() const { return __OverridePivot; }
+    const FVector2D& GetPivot() const { return __Pivot; }
     void UseFramePivot() { __OverridePivot = false; }
     bool SetWorldOffset(const FVector2D& _Offset);
     const FVector2D& GetWorldOffset() const { return __WorldOffset; }
@@ -40,9 +53,12 @@ public:
     void ClearColorKey() { __UseColorKey = false; }
     bool UsesColorKey() const { return __UseColorKey; }
     COLORREF GetColorKey() const { return __ColorKey; }
+    bool TryGetWorldGeometry(FSpriteWorldGeometry& _Geometry) const;
     bool Render() const;
 
 private:
+    USpriteRendererComponent(const USpriteRendererComponent&) = default;
+
     std::shared_ptr<const Sprite> __Sprite;
     std::vector<FTextureColorRemap> __ColorRemap;
     double __PixelScale = 1.0;

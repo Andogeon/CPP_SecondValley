@@ -13,7 +13,6 @@
 enum class EActorGroup : uint8_t
 {
 	Default,
-	Camera,
 	Player,
 	Monster,
 	Effect,
@@ -41,14 +40,15 @@ public:
 
 public:
 	template <typename ActorType, typename... Args>
-	
-	
+
+
 	ActorType* SpawnActor(EActorGroup _Group, Args&&... _Args);
+	AActor* Instantiate(const AActor& _Prototype, EActorGroup _Group);
 
 	bool DestroyActor(AActor* _Actor);
 	bool ContainsActor(const AActor* _Actor) const;
 	void ClearActors();
-	
+
 	void SetRuntimeObjectLoader(FRuntimeObjectLoader _Loader);
 	bool LoadRuntimeObjects();
 	void UnloadRuntimeObjects();
@@ -61,6 +61,11 @@ public:
 	virtual void Render() override;
 
 private:
+	std::unique_ptr<ULevel> CreatePlayShell(FPlayCloneContext& _Context) const;
+	void CreatePlayActors(ULevel& _Target, FPlayCloneContext& _Context) const;
+	void CopyPlayStateTo(ULevel& _Target, FPlayCloneContext& _Context) const;
+	void DiscardPlayClone();
+
 	AActor* RegisterActor(std::unique_ptr<AActor> _Actor, EActorGroup _Group);
 	AActor* AddActorImmediate(std::unique_ptr<AActor> _Actor, EActorGroup _Group);
 	std::unique_ptr<AActor> ExtractActor(AActor* _Actor);

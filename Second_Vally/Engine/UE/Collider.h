@@ -13,7 +13,9 @@ class ENGINE_API UCollider : public UActorComponent
 
 public:
 	UCollider();
-	UCollider(const UCollider&) = delete;
+	std::unique_ptr<UActorComponent> CreatePlayInstance() const override;
+	void CopyPlayStateTo(UActorComponent& _Target, FPlayCloneContext& _Context) const override;
+	DECLARE_DUPLICATE(UCollider)
 	UCollider& operator=(const UCollider&) = delete;
 	UCollider(UCollider&&) = delete;
 	UCollider& operator=(UCollider&&) = delete;
@@ -27,6 +29,9 @@ public:
 	std::array<FVector2D, 2> GetAxes() const;
 	std::array<FVector2D, 4> GetCorners() const;
 	void SetOffset(const FVector2D& _Offset) { __Offset = _Offset; }
+	const FVector2D& GetOffset() const { return __Offset; }
+	const FVector2D& GetLocalScale() const { return __Scale; }
+	bool UsesActorScale() const { return __bUseActorScale; }
 	void SetScale(const FVector2D& _Scale) { __Scale = _Scale; __bUseActorScale = false; }
 	void SetUseActorScale(bool _Enabled) { __bUseActorScale = _Enabled; }
 
@@ -35,6 +40,9 @@ public:
 
 	size_t GetCollisionCount() const { return __CollisionCount; }
 	bool IsColliding() const { return __CollisionCount != 0; }
+
+protected:
+	UCollider(const UCollider& _Other);
 
 private:
 	uint64_t __ID;

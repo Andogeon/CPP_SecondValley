@@ -21,7 +21,7 @@ public:
     void ClearColorKey() { __UseColorKey = false; }
     bool UsesColorKey() const { return __UseColorKey; }
     COLORREF GetColorKey() const { return __ColorKey; }
-    bool Draw(HDC _DC, const RECT& _Destination, double _Rotation = 0.0) const;
+    bool Draw(HDC _DC, const RECT& _Destination, double _Rotation = 0.0, bool _FlipX = false) const;
 
 protected:
     bool LoadResource(const std::filesystem::path& _FilePath, FString& _Error) override;

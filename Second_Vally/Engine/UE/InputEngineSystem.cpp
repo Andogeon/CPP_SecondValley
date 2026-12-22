@@ -4,6 +4,7 @@
 
 HRESULT InputEngineSystem::Initialize()
 {
+	__bInputSuppressed = false;
 	__KeyStates.fill(FKeyStateData{});
 	__EnterDown = false;
 	__NumpadEnterDown = false;
@@ -12,12 +13,40 @@ HRESULT InputEngineSystem::Initialize()
 
 	FTickableGameObject::bCanEverTick = true;
 	IRenderable::bCanEverRender = false;
+	ClearMouseDelta();
+	__bCursorVisible = true;
+	__CursorLockMode = ECursorLockMode::None;
+	__bCursorClipApplied = false;
+	__bEditorPlayInput = false;
+	__bRawMouseRegistered = false;
+	const HWND Window = FEngineLoop::GetInstance()->GetHandle();
+	if (Window)
+	{
+		const RAWINPUTDEVICE Device{ 0x01, 0x02, 0, Window };
+		if (!RegisterRawInputDevices(&Device, 1, sizeof(Device)))
+			return HRESULT_FROM_WIN32(GetLastError());
+		__bRawMouseRegistered = true;
+	}
 
 	return S_OK;
 }
 
 void InputEngineSystem::Deinitialize()
 {
+	if (__bCursorClipApplied) ClipCursor(nullptr);
+	__bCursorClipApplied = false;
+	if (__bRawMouseRegistered)
+	{
+		const RAWINPUTDEVICE Device{ 0x01, 0x02, RIDEV_REMOVE, nullptr };
+		RegisterRawInputDevices(&Device, 1, sizeof(Device));
+		__bRawMouseRegistered = false;
+	}
+	SetCursor(LoadCursor(nullptr, IDC_ARROW));
+	__bCursorVisible = true;
+	__CursorLockMode = ECursorLockMode::None;
+	__bEditorPlayInput = false;
+	ClearMouseDelta();
+	__bInputSuppressed = false;
 	__KeyStates.fill(FKeyStateData{});
 	__EnterDown = false;
 	__NumpadEnterDown = false;
@@ -28,17 +57,27 @@ void InputEngineSystem::Deinitialize()
 void InputEngineSystem::Tick(float _DeltaTime)
 {
 	UNREFERENCED_PARAMETER(_DeltaTime);
+	UpdateCursorState();
+	if (__bInputSuppressed) { ClearMouseDelta(); return; }
 
 	const HWND Window = FEngineLoop::GetInstance()->GetHandle();
 	const bool IsGameWindowActive = Window != nullptr && GetForegroundWindow() == Window;
-	if (!IsGameWindowActive) { __EnterDown = false; __NumpadEnterDown = false; }
+	if (!IsGameWindowActive)
+	{
+		__EnterDown = false;
+		__NumpadEnterDown = false;
+		ClearMouseDelta();
+	}
+	__MouseDelta = __PendingMouseDelta;
+	__PendingMouseDelta = FVector2D(0.0, 0.0);
 	POINT MousePosition = {};
 	RECT ClientRect = {};
 	__bMousePositionValid = IsGameWindowActive && GetCursorPos(&MousePosition)
 		&& ScreenToClient(Window, &MousePosition) && GetClientRect(Window, &ClientRect)
 		&& PtInRect(&ClientRect, MousePosition);
 	if (__bMousePositionValid)
-		__MousePosition = FVector2D(MousePosition.x, MousePosition.y);
+		__bMousePositionValid = FEngineLoop::GetInstance()->ClientToGamePoint(
+			FVector2D(MousePosition.x, MousePosition.y), __MousePosition);
 
 	for (size_t KeyIndex = 0; KeyIndex < KeyCount; ++KeyIndex)
 	{
@@ -88,6 +127,7 @@ bool InputEngineSystem::IsKeyReleased(EKey _Key) const
 
 EKeyState InputEngineSystem::GetKeyState(EKey _Key) const
 {
+	if (__bInputSuppressed) return EKeyState::None;
 	const size_t KeyIndex = static_cast<size_t>(_Key);
 
 	if (KeyIndex >= KeyCount)
@@ -98,10 +138,149 @@ EKeyState InputEngineSystem::GetKeyState(EKey _Key) const
 
 bool InputEngineSystem::GetMousePosition(FVector2D& _Position) const
 {
-	if (!__bMousePositionValid)
+	if (__bInputSuppressed || !__bMousePositionValid)
 		return false;
 	_Position = __MousePosition;
 	return true;
+}
+
+bool InputEngineSystem::IsGameInputActive() const
+{
+	const HWND Window = FEngineLoop::GetInstance()->GetHandle();
+	return !__bInputSuppressed && Window && GetForegroundWindow() == Window && !IsIconic(Window);
+}
+
+void InputEngineSystem::ClearMouseDelta()
+{
+	__PendingMouseDelta = FVector2D(0.0, 0.0);
+	__MouseDelta = FVector2D(0.0, 0.0);
+	__bHasAbsoluteMousePosition = false;
+	__AbsoluteMouseDevice = nullptr;
+}
+
+FVector2D InputEngineSystem::GetMouseDelta() const
+{
+	return IsGameInputActive() ? __MouseDelta : FVector2D(0.0, 0.0);
+}
+
+void InputEngineSystem::HandleRawInput(LPARAM _Data)
+{
+	if (!IsGameInputActive()) { ClearMouseDelta(); return; }
+	RAWINPUT Input{};
+	UINT Size = sizeof(Input);
+	if (GetRawInputData(reinterpret_cast<HRAWINPUT>(_Data), RID_INPUT, &Input, &Size, sizeof(RAWINPUTHEADER)) == UINT(-1)
+		|| Input.header.dwType != RIM_TYPEMOUSE) return;
+	const RAWMOUSE& Mouse = Input.data.mouse;
+	if ((Mouse.usFlags & MOUSE_MOVE_ABSOLUTE) != 0)
+	{
+		const bool VirtualDesktop = (Mouse.usFlags & MOUSE_VIRTUAL_DESKTOP) != 0;
+		const LONG Left = VirtualDesktop ? GetSystemMetrics(SM_XVIRTUALSCREEN) : 0;
+		const LONG Top = VirtualDesktop ? GetSystemMetrics(SM_YVIRTUALSCREEN) : 0;
+		const LONG Width = GetSystemMetrics(VirtualDesktop ? SM_CXVIRTUALSCREEN : SM_CXSCREEN);
+		const LONG Height = GetSystemMetrics(VirtualDesktop ? SM_CYVIRTUALSCREEN : SM_CYSCREEN);
+		const POINT Position{ Left + MulDiv(Mouse.lLastX, Width, 65535), Top + MulDiv(Mouse.lLastY, Height, 65535) };
+		if (__bHasAbsoluteMousePosition && __AbsoluteMouseDevice == Input.header.hDevice)
+		{
+			__PendingMouseDelta.X += Position.x - __LastAbsoluteMousePosition.x;
+			__PendingMouseDelta.Y += Position.y - __LastAbsoluteMousePosition.y;
+		}
+		__LastAbsoluteMousePosition = Position;
+		__AbsoluteMouseDevice = Input.header.hDevice;
+		__bHasAbsoluteMousePosition = true;
+	}
+	else
+	{
+		__PendingMouseDelta.X += Mouse.lLastX;
+		__PendingMouseDelta.Y += Mouse.lLastY;
+		__bHasAbsoluteMousePosition = false;
+	}
+}
+
+void InputEngineSystem::SetCursorVisible(bool _Visible)
+{
+	__bCursorVisible = _Visible;
+	UpdateCursorState();
+}
+
+void InputEngineSystem::SetCursorLockMode(ECursorLockMode _Mode)
+{
+	if (_Mode != ECursorLockMode::None && _Mode != ECursorLockMode::Confined && _Mode != ECursorLockMode::Locked) return;
+	if (__CursorLockMode != _Mode) ClearMouseDelta();
+	__CursorLockMode = _Mode;
+	UpdateCursorState();
+}
+
+void InputEngineSystem::UpdateCursorState()
+{
+	const HWND Window = FEngineLoop::GetInstance()->GetHandle();
+	const bool Active = IsGameInputActive();
+	RECT Client{};
+	const bool HasClient = Window && GetClientRect(Window, &Client) && Client.right > 0 && Client.bottom > 0;
+	POINT Cursor{};
+	const bool HasCursor = GetCursorPos(&Cursor) != FALSE;
+	POINT Local = Cursor;
+	const bool OverClient = HasClient && HasCursor && ScreenToClient(Window, &Local) && PtInRect(&Client, Local)
+		&& WindowFromPoint(Cursor) == Window;
+	bool Locked = false;
+	bool AppliedClip = false;
+	if (Active && HasClient && __CursorLockMode != ECursorLockMode::None)
+	{
+		RECT Clip = Client;
+		const auto Presentation = FEngineLoop::GetInstance()->GetPresentation();
+		if (Presentation.IsValid())
+		{
+			const RECT Image{ Presentation.X, Presentation.Y, Presentation.X + Presentation.Width, Presentation.Y + Presentation.Height };
+			IntersectRect(&Clip, &Client, &Image);
+		}
+		POINT Corners[] = { {Clip.left, Clip.top}, {Clip.right, Clip.bottom} };
+		if (Clip.right > Clip.left && Clip.bottom > Clip.top
+			&& ClientToScreen(Window, &Corners[0]) && ClientToScreen(Window, &Corners[1]))
+		{
+			const RECT ScreenClip{ Corners[0].x, Corners[0].y, Corners[1].x, Corners[1].y };
+			if (ClipCursor(&ScreenClip))
+			{
+				__bCursorClipApplied = true;
+				AppliedClip = true;
+				Locked = __CursorLockMode == ECursorLockMode::Locked;
+				if (Locked) SetCursorPos((ScreenClip.left + ScreenClip.right) / 2, (ScreenClip.top + ScreenClip.bottom) / 2);
+			}
+		}
+	}
+	if (!AppliedClip && __bCursorClipApplied)
+	{
+		ClipCursor(nullptr);
+		__bCursorClipApplied = false;
+	}
+	if (!Active) ClearMouseDelta();
+	if (OverClient || Locked)
+		SetCursor(Active && !__bCursorVisible ? nullptr : LoadCursor(nullptr, IDC_ARROW));
+}
+
+bool InputEngineSystem::HandleCursorMessage(HWND _Window, UINT _Message, WPARAM _WParam, LPARAM _LParam)
+{
+	UNREFERENCED_PARAMETER(_WParam);
+	if (_Message != WM_SETCURSOR || _Window != FEngineLoop::GetInstance()->GetHandle() || LOWORD(_LParam) != HTCLIENT) return false;
+	SetCursor(IsGameInputActive() && !__bCursorVisible ? nullptr : LoadCursor(nullptr, IDC_ARROW));
+	return true;
+}
+
+void InputEngineSystem::BeginEditorPlayInput()
+{
+	if (__bEditorPlayInput) return;
+	__bSavedCursorVisible = __bCursorVisible;
+	__SavedCursorLockMode = __CursorLockMode;
+	__bEditorPlayInput = true;
+	ClearMouseDelta();
+}
+
+void InputEngineSystem::EndEditorPlayInput()
+{
+	if (!__bEditorPlayInput) return;
+	__bCursorVisible = __bSavedCursorVisible;
+	__CursorLockMode = __SavedCursorLockMode;
+	__bEditorPlayInput = false;
+	SetInputSuppressed(true);
+	ClearMouseDelta();
 }
 
 int InputEngineSystem::ToVirtualKey(EKey _Key)
@@ -226,15 +405,32 @@ int InputEngineSystem::ToVirtualKey(EKey _Key)
 
 void InputEngineSystem::HandleKeyMessage(UINT _Message, WPARAM _Key, LPARAM _Data)
 {
-    if (_Message == WM_KILLFOCUS)
-    {
-        __EnterDown = false;
-        __NumpadEnterDown = false;
-        return;
-    }
-    if (_Key != VK_RETURN) return;
-    const bool Down = _Message == WM_KEYDOWN || _Message == WM_SYSKEYDOWN;
-    if (!Down && _Message != WM_KEYUP && _Message != WM_SYSKEYUP) return;
-    if ((_Data & (LPARAM{1} << 24)) != 0) __NumpadEnterDown = Down;
-    else __EnterDown = Down;
+	if (_Message == WM_KILLFOCUS)
+	{
+		__EnterDown = false;
+		__NumpadEnterDown = false;
+		ClearMouseDelta();
+		UpdateCursorState();
+		return;
+	}
+	if (__bInputSuppressed) return;
+	if (_Key != VK_RETURN) return;
+	const bool Down = _Message == WM_KEYDOWN || _Message == WM_SYSKEYDOWN;
+	if (!Down && _Message != WM_KEYUP && _Message != WM_SYSKEYUP) return;
+	if ((_Data & (LPARAM{ 1 } << 24)) != 0) __NumpadEnterDown = Down;
+	else __EnterDown = Down;
+}
+
+void InputEngineSystem::SetInputSuppressed(bool _Suppressed)
+{
+	if (__bInputSuppressed != _Suppressed)
+	{
+		__bInputSuppressed = _Suppressed;
+		__KeyStates.fill(FKeyStateData{});
+		__EnterDown = false;
+		__NumpadEnterDown = false;
+		__bMousePositionValid = false;
+		ClearMouseDelta();
+	}
+	UpdateCursorState();
 }

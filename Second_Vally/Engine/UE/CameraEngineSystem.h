@@ -17,9 +17,12 @@ public:
 	void Render() override;
 	void SetTargetSize(const FVector2D& _Size);
 	FVector2D GetTargetSize() const;
+	void SetTransparencySortAxis(const FVector& _Axis);
+	const FVector& GetTransparencySortAxis() const { return __TransparencySortAxis; }
 	UCameraComponent* GetMainCamera() const;
 	std::vector<UCameraComponent*> GetActiveCameras() const;
 
 private:
 	FVector2D __TargetSize = { 1920.0, 1080.0 };
+	FVector __TransparencySortAxis = FVector(0.0, 0.0, 1.0);
 };

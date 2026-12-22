@@ -177,33 +177,30 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 //
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
+    if (message == WM_INPUT)
+    {
+        InputEngineSystem::GetInstance()->HandleRawInput(lParam);
+        return DefWindowProcW(hWnd, message, wParam, lParam);
+    }
+    if (InputEngineSystem::GetInstance()->HandleCursorMessage(hWnd, message, wParam, lParam)) return TRUE;
     if (message == WM_KEYDOWN || message == WM_KEYUP || message == WM_SYSKEYDOWN ||
         message == WM_SYSKEYUP || message == WM_KILLFOCUS)
         InputEngineSystem::GetInstance()->HandleKeyMessage(message, wParam, lParam);
     switch (message)
     {
-    case WM_COMMAND:
-        {
-            int wmId = LOWORD(wParam);
-            // Parse the menu selections:
-            switch (wmId)
-            {
-            case IDM_EXIT:
-                DestroyWindow(hWnd);
-                break;
-            default:
-                return DefWindowProc(hWnd, message, wParam, lParam);
-            }
-        }
-        break;
+    case WM_ERASEBKGND:
+        return 1;
+    case WM_SIZE:
+        if (wParam != SIZE_MINIMIZED) FEngineLoop::GetInstance()->PresentBackBuffer();
+        return 0;
     case WM_PAINT:
-        {
-            PAINTSTRUCT ps;
-            HDC hdc = BeginPaint(hWnd, &ps);
-            // TODO: Add any drawing code that uses hdc here...
-            EndPaint(hWnd, &ps);
-        }
-        break;
+    {
+        PAINTSTRUCT ps;
+        BeginPaint(hWnd, &ps);
+        FEngineLoop::GetInstance()->PresentBackBuffer();
+        EndPaint(hWnd, &ps);
+    }
+    break;
     case WM_DESTROY:
         PostQuitMessage(0);
         break;

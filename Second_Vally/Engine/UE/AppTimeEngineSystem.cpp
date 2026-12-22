@@ -16,6 +16,8 @@ HRESULT AppTimeEngineSystem::Initialize()
 	}
 
 	__DeltaTime = 0.0;
+	__EditorDeltaTime = 0.0;
+	__SavedEditorTime = 0.0;
 	__RawDeltaTime = 0.0;
 	__CurrentTime = 0.0;
 	__FramesPerSecond = 0.0;
@@ -32,6 +34,8 @@ void AppTimeEngineSystem::Deinitialize()
 	__Frequency = {};
 	__PreviousCounter = {};
 	__DeltaTime = 0.0;
+	__EditorDeltaTime = 0.0;
+	__SavedEditorTime = 0.0;
 	__RawDeltaTime = 0.0;
 	__CurrentTime = 0.0;
 	__FramesPerSecond = 0.0;
@@ -53,24 +57,14 @@ void AppTimeEngineSystem::TG_PostUpdateWork(float _DeltaTime)
 
 	constexpr double MaxDeltaTime = 0.1;
 	__DeltaTime = std::clamp(__RawDeltaTime, 0.0, MaxDeltaTime);
+	__EditorDeltaTime = __DeltaTime;
 
 	FEngineLoop::GetInstance()->SetDeltaTime(__DeltaTime);
 }
 
 void AppTimeEngineSystem::Render()
 {
-	#ifdef _DEBUG
 	UpdateFramesPerSecond();
-
-	char WindowTitle[96] = {};
-	sprintf_s(
-		WindowTitle,
-		"QPC FPS: %.1f  Play Time: %.2fs",
-		__FramesPerSecond,
-		__CurrentTime);
-
-	SetWindowTextA(FEngineLoop::GetInstance()->GetHandle(), WindowTitle);
-	#endif
 }
 
 void AppTimeEngineSystem::UpdateFramesPerSecond()
@@ -106,4 +100,31 @@ double AppTimeEngineSystem::MeasureDeltaTime()
 	__PreviousCounter = CurrentCounter;
 
 	return DeltaTime;
+}
+
+void AppTimeEngineSystem::UpdateEditorTime()
+{
+	__RawDeltaTime = MeasureDeltaTime();
+	__EditorDeltaTime = std::clamp(__RawDeltaTime, 0.0, 0.1);
+	__DeltaTime = 0.0;
+	FEngineLoop::GetInstance()->SetDeltaTime(0.0);
+}
+
+void AppTimeEngineSystem::ResetFrameClock()
+{
+	QueryPerformanceCounter(&__PreviousCounter);
+	__DeltaTime = __RawDeltaTime = __EditorDeltaTime = 0.0;
+	FEngineLoop::GetInstance()->SetDeltaTime(0.0);
+}
+
+void AppTimeEngineSystem::BeginEditorPlayTime()
+{
+	__SavedEditorTime = __CurrentTime;
+	ResetFrameClock();
+}
+
+void AppTimeEngineSystem::EndEditorPlayTime()
+{
+	__CurrentTime = __SavedEditorTime;
+	ResetFrameClock();
 }

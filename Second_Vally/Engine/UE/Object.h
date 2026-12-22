@@ -12,6 +12,10 @@ public:
 public:
 	const FName& GetFName() const;
 	FString GetName() const;
+	void SetName(FString _Name);
+
+protected:
+	void CopyObjectStateTo(UObject& _Target) const;
 
 private:
 	FName __Name;

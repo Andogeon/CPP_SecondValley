@@ -5,12 +5,14 @@
 #include "Math/Vector2D.h"
 
 // One Transform per Actor. XYZ values are stored independently.
-// Position.Z stores draw depth. Drawing by this depth is introduced in chapter 55.
+// Position.Z is draw depth: larger values are drawn later in this 2D engine.
 class ENGINE_API UTransformComponent final : public UActorComponent
 {
 public:
     UTransformComponent();
-    UTransformComponent(const UTransformComponent&) = delete;
+    std::unique_ptr<UActorComponent> CreatePlayInstance() const override;
+    void CopyPlayStateTo(UActorComponent& _Target, FPlayCloneContext& _Context) const override;
+    DECLARE_DUPLICATE(UTransformComponent)
     UTransformComponent& operator=(const UTransformComponent&) = delete;
     UTransformComponent(UTransformComponent&&) = delete;
     UTransformComponent& operator=(UTransformComponent&&) = delete;
@@ -31,9 +33,10 @@ public:
     void SetRotationZ(double _Degrees);
 
 private:
+    UTransformComponent(const UTransformComponent&) = default;
+
     FVector __Position = { 0.0, 0.0, 0.0 };
-    // XY remains world-space width/height. Z is stored for future 3D scaling.
-    FVector __Scale = { 100.0, 100.0, 1.0 };
+    FVector __Scale = { 1.0, 1.0, 1.0 };
     // Euler angles in degrees. The current 2D renderer consumes only Rotation.Z.
     FVector __Rotation = { 0.0, 0.0, 0.0 };
 };

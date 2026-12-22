@@ -177,11 +177,23 @@
     <Filter Include="Runtime\Systems\ResourceEngineSystem">
       <UniqueIdentifier>{581b26c6-53e4-4b88-b266-613f0c4faa0c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Runtime\Launch\EngineLoop">
+      <UniqueIdentifier>{8cba29e0-d81d-4d47-a02d-bd19cd437049}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Runtime\Launch\GamePresentation">
+      <UniqueIdentifier>{7c45c33b-3f0d-4904-8485-4b689d26990a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Engine\CloneContext">
+      <UniqueIdentifier>{8adc7e4e-831a-4007-8245-3ca63eaecb12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Resources\Font">
+      <UniqueIdentifier>{7ac732e3-d426-4a7b-b1dc-fb683784023f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity\Resources\Prefab">
+      <UniqueIdentifier>{5d8bfe65-d3d8-497d-ad6c-7920b08f09a0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="LaunchEngineLoop.h">
-      <Filter>Runtime\Launch</Filter>
-    </ClInclude>
     <ClInclude Include="define.h">
       <Filter>SystemHeader</Filter>
     </ClInclude>
@@ -440,11 +452,26 @@
     <ClInclude Include="SceneView.h">
       <Filter>Runtime\Rendering</Filter>
     </ClInclude>
+    <ClInclude Include="LaunchEngineLoop.h">
+      <Filter>Runtime\Launch\EngineLoop</Filter>
+    </ClInclude>
+    <ClInclude Include="GamePresentation.h">
+      <Filter>Runtime\Launch\GamePresentation</Filter>
+    </ClInclude>
+    <ClInclude Include="GamePresentationSurface.h">
+      <Filter>Runtime\Launch\GamePresentation</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayCloneContext.h">
+      <Filter>Entity\Engine\CloneContext</Filter>
+    </ClInclude>
+    <ClInclude Include="GameText.h">
+      <Filter>Entity\Resources\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="Prefab.h">
+      <Filter>Entity\Resources\Prefab</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="LaunchEngineLoop.cpp">
-      <Filter>Runtime\Launch</Filter>
-    </ClCompile>
     <ClCompile Include="Actor.cpp">
       <Filter>Entity\Object\Actor</Filter>
     </ClCompile>
@@ -561,6 +588,18 @@
     </ClCompile>
     <ClCompile Include="SceneView.cpp">
       <Filter>Runtime\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="LaunchEngineLoop.cpp">
+      <Filter>Runtime\Launch\EngineLoop</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayCloneContext.cpp">
+      <Filter>Entity\Engine\CloneContext</Filter>
+    </ClCompile>
+    <ClCompile Include="GameText.cpp">
+      <Filter>Entity\Resources\Font</Filter>
+    </ClCompile>
+    <ClCompile Include="Prefab.cpp">
+      <Filter>Entity\Resources\Prefab</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

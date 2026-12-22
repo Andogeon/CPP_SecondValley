@@ -2,9 +2,11 @@
 #include "PathEngineSystem.h"
 #include "UnrealString.h"
 #include <array>
+#include <cmath>
 #include <fstream>
 #include <iterator>
 #include <memory>
+#include <sstream>
 #include <string_view>
 #include <vector>
 #include <shellapi.h>
@@ -43,6 +45,17 @@ namespace
 			return {};
 
 		return _Text.Mid(QuoteBegin + 1, QuoteEnd - QuoteBegin - 1);
+	}
+
+	FVector ReadSortAxis(const FString& _Text)
+	{
+		const FString Value = ReadDescriptorValue(_Text, TEXT("TransparencySortAxis"));
+		std::wistringstream Input(*Value);
+		double X = 0.0, Y = 0.0, Z = 0.0;
+		if (!(Input >> X >> Y >> Z) || !std::isfinite(X) || !std::isfinite(Y) || !std::isfinite(Z) ||
+			(X == 0.0 && Y == 0.0 && Z == 0.0))
+			return FVector(0.0, 0.0, 1.0);
+		return FVector(X, Y, Z);
 	}
 }
 
@@ -101,6 +114,7 @@ void PathEngineSystem::Deinitialize()
 	__ProjectDirectory.clear();
 	__ProjectModuleName.clear();
 	__ProjectContentDirectoryName = TEXT("Content");
+	__TransparencySortAxis = FVector(0.0, 0.0, 1.0);
 }
 
 void PathEngineSystem::Tick(float _DeltaTime)
@@ -198,7 +212,10 @@ HRESULT PathEngineSystem::ConfigureFromProjectFile(const std::filesystem::path& 
 		ProjectDirectory,
 		ProjectContentDirectoryName);
 	if (SUCCEEDED(Result))
+	{
 		__ProjectModuleName = ModulePath;
+		__TransparencySortAxis = ReadSortAxis(Text);
+	}
 	return Result;
 }
 

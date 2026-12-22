@@ -4,6 +4,13 @@
 #include <array>
 #include <cstdint>
 
+enum class ECursorLockMode : uint8_t
+{
+	None,
+	Confined,
+	Locked
+};
+
 enum class EKeyState : uint8_t
 {
 	None,
@@ -133,16 +140,43 @@ public:
 
 	EKeyState GetKeyState(EKey _Key) const;
 	void HandleKeyMessage(UINT _Message, WPARAM _Key, LPARAM _Data);
+	void SetInputSuppressed(bool _Suppressed);
+	bool IsInputSuppressed() const { return __bInputSuppressed; }
 	bool GetMousePosition(FVector2D& _Position) const;
+	FVector2D GetMouseDelta() const;
+	void HandleRawInput(LPARAM _Data);
+	void SetCursorVisible(bool _Visible);
+	bool IsCursorVisible() const { return __bCursorVisible; }
+	void SetCursorLockMode(ECursorLockMode _Mode);
+	ECursorLockMode GetCursorLockMode() const { return __CursorLockMode; }
+	void UpdateCursorState();
+	bool HandleCursorMessage(HWND _Window, UINT _Message, WPARAM _WParam, LPARAM _LParam);
+	void BeginEditorPlayInput();
+	void EndEditorPlayInput();
 
 private:
 	static int ToVirtualKey(EKey _Key);
+	bool IsGameInputActive() const;
+	void ClearMouseDelta();
 
 	static constexpr size_t KeyCount = static_cast<size_t>(EKey::Count);
 
 	std::array<FKeyStateData, KeyCount> __KeyStates = {};
 	FVector2D __MousePosition = {};
 	bool __bMousePositionValid = false;
+	bool __bInputSuppressed = false;
 	bool __EnterDown = false;
 	bool __NumpadEnterDown = false;
+	FVector2D __PendingMouseDelta{ 0.0, 0.0 };
+	FVector2D __MouseDelta{ 0.0, 0.0 };
+	POINT __LastAbsoluteMousePosition{};
+	HANDLE __AbsoluteMouseDevice = nullptr;
+	bool __bHasAbsoluteMousePosition = false;
+	bool __bRawMouseRegistered = false;
+	bool __bCursorVisible = true;
+	bool __bCursorClipApplied = false;
+	ECursorLockMode __CursorLockMode = ECursorLockMode::None;
+	bool __bEditorPlayInput = false;
+	bool __bSavedCursorVisible = true;
+	ECursorLockMode __SavedCursorLockMode = ECursorLockMode::None;
 };

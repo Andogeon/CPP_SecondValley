@@ -8,6 +8,7 @@
 #include <memory>
 #include <vector>
 
+class FPlayCloneContext;
 class Material;
 class UCollider;
 
@@ -17,15 +18,19 @@ class ENGINE_API AActor : public UObject, public IRenderable
 
 protected:
 	AActor();
+	AActor(const AActor& _Source);
 
 public:
 	virtual ~AActor() = default;
-	AActor(const AActor&) = delete;
+	virtual std::unique_ptr<AActor> CreatePlayInstance() const;
+	virtual void CopyPlayStateTo(AActor& _Target, FPlayCloneContext& _Context) const;
+	void CreatePlayComponents(AActor& _Target, FPlayCloneContext& _Context) const;
+	[[nodiscard]] virtual AActor* Duplicate() const = 0;
 	AActor& operator=(const AActor&) = delete;
 	AActor(AActor&&) = delete;
 	AActor& operator=(AActor&&) = delete;
-	
-    template <typename ComponentType, typename... Args>
+
+	template <typename ComponentType, typename... Args>
 	ComponentType* CreateDefaultSubobject(Args&&... args);
 
 	template <typename ComponentType, typename... Args>
@@ -33,6 +38,8 @@ public:
 
 	template <typename ComponentType>
 	ComponentType* GetComponent() const;
+	template <typename ComponentType>
+	ComponentType* GetDuplicatedComponent(const AActor& _SourceActor, const ComponentType* _SourceComponent) const;
 	const std::vector<std::unique_ptr<UActorComponent>>& GetComponents() const { return __Components; }
 
 	UTransformComponent* GetTransform() { return __Transform; }
@@ -44,16 +51,24 @@ public:
 
 	void SetEnabled(bool _Enabled) { __bEnabled = _Enabled; }
 	bool IsEnabled() const { return __bEnabled; }
+	void SetGameplayTickEnabled(bool _Enabled) { __bGameplayTickEnabled = _Enabled; }
+	bool IsGameplayTickEnabled() const { return __bGameplayTickEnabled; }
 	uint8_t GetLayer() const { return __Layer; }
 	bool SetLayer(uint8_t _Layer) { if (_Layer >= 32) return false; __Layer = _Layer; return true; }
+	void SetSortingLayer(int _SortingLayer) { __SortingLayer = _SortingLayer; }
+	int GetSortingLayer() const { return __SortingLayer; }
 
 	virtual void Render() override;
-    void SetMaterial(std::shared_ptr<Material> _Material);
-    std::shared_ptr<Material> GetMaterial() const { return __Material; }
+	void SetMaterial(std::shared_ptr<Material> _Material);
+	std::shared_ptr<Material> GetMaterial() const { return __Material; }
+	bool SetBaseSize2D(const FVector2D& _Size);
+	void UseTextureSize() { __bOverrideBaseSize = false; }
+	FVector2D GetBaseSize2D() const;
+	FVector2D GetSize2D() const;
 
 protected:
-    bool RenderMaterial() const;
-    bool RenderMaterial(const FVector2D& _WorldOffset) const;
+	bool RenderMaterial() const;
+	bool RenderMaterial(const FVector2D& _WorldOffset) const;
 	virtual void Tick(float _DeltaTime) override;
 	virtual void TG_PostUpdateWork(float _DeltaTime) override;
 
@@ -63,9 +78,9 @@ protected:
 
 	virtual void BeginPlay();
 	virtual void EndPlay();
-	
-	virtual void Destroy();		
-	virtual void Destroyed();	
+
+	virtual void Destroy();
+	virtual void Destroyed();
 
 private:
 	std::vector<std::unique_ptr<UActorComponent>> __Components;
@@ -80,8 +95,12 @@ private:
 	bool __bComponentsInitialized = false;
 	bool __bComponentsBegun = false;
 	uint8_t __Layer = 0;
+	int __SortingLayer = 0;
 	bool __bEnabled = true;
-    std::shared_ptr<Material> __Material;
+	bool __bGameplayTickEnabled = true;
+	std::shared_ptr<Material> __Material;
+	FVector2D __BaseSize = { 100.0, 100.0 };
+	bool __bOverrideBaseSize = false;
 };
 
 #include "Actor.inl"

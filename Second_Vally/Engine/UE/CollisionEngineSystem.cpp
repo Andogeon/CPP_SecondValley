@@ -29,7 +29,6 @@ void CollisionEngineSystem::Tick(float _DeltaTime)
 void CollisionEngineSystem::TG_PostUpdateWork(float _DeltaTime)
 {
 	ULevel* Level = LevelEngineSystem::GetInstance()->GetCurrentLevel();
-	
 	if (Level != nullptr && Level->IsActive())
 		Update(*Level);
 }
@@ -37,14 +36,11 @@ void CollisionEngineSystem::TG_PostUpdateWork(float _DeltaTime)
 void CollisionEngineSystem::Render()
 {
 	ULevel* Level = LevelEngineSystem::GetInstance()->GetCurrentLevel();
-	
 	HDC DC = GetRenderTarget();
-	
 	if (Level == nullptr || !Level->IsActive() || DC == nullptr)
 		return;
 
 	const int SavedDC = SaveDC(DC);
-	
 	if (SavedDC == 0)
 		return;
 
@@ -57,36 +53,29 @@ void CollisionEngineSystem::Render()
 		{
 			if (!Actor->IsEnabled() || !GetRenderView().IncludesLayer(Actor->GetLayer()))
 				continue;
-			
 			for (const auto& Component : Actor->GetComponents())
 			{
 				const auto* Collider = dynamic_cast<const UCollider*>(Component.get());
-				
 				if (Collider == nullptr || !Collider->IsEnabled())
 					continue;
 
 				const FVector2D Scale = Collider->GetScale();
-				
 				if (!(Scale.X > 0.0 && Scale.Y > 0.0))
 					continue;
 
 				auto Corners = Collider->GetCorners();
-				
 				for (FVector2D& Corner : Corners)
 					Corner = GetRenderView().WorldToClientPoint(Corner);
-				
 				const bool bValidCorners = std::all_of(Corners.begin(), Corners.end(), [](const FVector2D& _Point)
-				{
-					return std::isfinite(_Point.X) && std::isfinite(_Point.Y)
-						&& _Point.X >= (std::numeric_limits<LONG>::min)() && _Point.X <= (std::numeric_limits<LONG>::max)()
-						&& _Point.Y >= (std::numeric_limits<LONG>::min)() && _Point.Y <= (std::numeric_limits<LONG>::max)();
-				});
-				
+					{
+						return std::isfinite(_Point.X) && std::isfinite(_Point.Y)
+							&& _Point.X >= (std::numeric_limits<LONG>::min)() && _Point.X <= (std::numeric_limits<LONG>::max)()
+							&& _Point.Y >= (std::numeric_limits<LONG>::min)() && _Point.Y <= (std::numeric_limits<LONG>::max)();
+					});
 				if (!bValidCorners)
 					continue;
 
 				POINT Points[4];
-				
 				for (size_t Index = 0; Index < Corners.size(); ++Index)
 					Points[Index] = { static_cast<LONG>(Corners[Index].X), static_cast<LONG>(Corners[Index].Y) };
 
@@ -156,9 +145,9 @@ bool CollisionEngineSystem::IsCollision(const UCollider& _Left, const UCollider&
 	const auto RightAxes = _Right.GetAxes();
 	const FVector2D Delta = RightPosition - LeftPosition;
 	const auto Dot = [](const FVector2D& _A, const FVector2D& _B)
-	{
-		return _A.X * _B.X + _A.Y * _B.Y;
-	};
+		{
+			return _A.X * _B.X + _A.Y * _B.Y;
+		};
 
 	for (const FVector2D& Axis : { LeftAxes[0], LeftAxes[1], RightAxes[0], RightAxes[1] })
 	{
@@ -300,4 +289,17 @@ void CollisionEngineSystem::RemoveActor(AActor* _Actor)
 			++Iterator;
 		}
 	}
+}
+
+void CollisionEngineSystem::BeginEditorPlayWorld() noexcept
+{
+	__EditorChannels = __Channels;
+	__EditorCollisionInfo.swap(__CollisionInfo);
+}
+
+void CollisionEngineSystem::EndEditorPlayWorld() noexcept
+{
+	__CollisionInfo.clear();
+	__CollisionInfo.swap(__EditorCollisionInfo);
+	__Channels = __EditorChannels;
 }

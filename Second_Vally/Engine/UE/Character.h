@@ -9,6 +9,8 @@ protected:
 	ACharacter();
 
 public:
+	std::unique_ptr<AActor> CreatePlayInstance() const override;
+	void CopyPlayStateTo(AActor& _Target, FPlayCloneContext& _Context) const override;
 	virtual ~ACharacter() override;
 
 protected:

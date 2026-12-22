@@ -17,6 +17,9 @@ class ENGINE_API UCameraComponent final : public UActorComponent
 {
 public:
 	UCameraComponent();
+	std::unique_ptr<UActorComponent> CreatePlayInstance() const override;
+	void CopyPlayStateTo(UActorComponent& _Target, FPlayCloneContext& _Context) const override;
+	DECLARE_DUPLICATE(UCameraComponent)
 	void InitializeComponent() override;
 	UTransformComponent* GetTransform() const;
 	static UCameraComponent* GetMain();
@@ -37,10 +40,12 @@ public:
 	FVector2D ScreenToWorldPoint(const FVector2D& _ScreenPoint) const;
 
 private:
+	UCameraComponent(const UCameraComponent&) = default;
+
 	double __OrthographicSize = 540.0;
 	FCameraViewport __Viewport;
 	double __Depth = 0.0;
-	uint32_t __CullingMask = ~uint32_t{0};
+	uint32_t __CullingMask = ~uint32_t{ 0 };
 	COLORREF __BackgroundColor = RGB(255, 255, 255);
 	bool __bClearBackground = true;
 };

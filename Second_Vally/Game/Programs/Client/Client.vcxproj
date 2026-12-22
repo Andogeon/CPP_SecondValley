@@ -19,7 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <GameProjectFile>..\..\ProjectName\ProjectName.vcxproj</GameProjectFile>
+    <GameProjectFile>..\..\SecondVally_Project\SecondVally_Project.vcxproj</GameProjectFile>
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{8cf6a084-2875-462f-915f-30169c82d6ea}</ProjectGuid>
@@ -174,10 +174,7 @@
     <ProjectReference Include="..\..\..\Engine\UE\UE.vcxproj">
       <Project>{d694771a-a68d-404e-bc7e-a1821b5d0bce}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(GameProjectFile)">
-      <IsGameProject>true</IsGameProject>
-      <LinkLibraryDependencies>false</LinkLibraryDependencies>
-      <Private>false</Private>
+    <ProjectReference Include="..\..\SecondVally_Project\SecondVally_Project.vcxproj">
       <Project>{d522d384-93d4-4757-bb14-4e0ce0474d2d}</Project>
     </ProjectReference>
   </ItemGroup>
@@ -193,4 +190,5 @@
   </ImportGroup>
   <Target Name="StageEngineRuntime" AfterTargets="Build">
     <Copy SourceFiles="$(SolutionDir)Engine\Binaries\Win64\$(Configuration)\UE.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
-  </Target></Project>
+  </Target>
+</Project>

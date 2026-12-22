@@ -17,10 +17,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Editor", "Game\Programs\Edi
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SharedLibraries", "Game\Programs\SharedLibraries\SharedLibraries.vcxitems", "{DF769586-4A4A-4BC8-A8EE-99126ED6460E}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ProjectName", "Game\ProjectName\ProjectName.vcxproj", "{D522D384-93D4-4757-BB14-4E0CE0474D2D}"
-	ProjectSection(ProjectDependencies) = postProject
-		{D694771A-A68D-404E-BC7E-A1821B5D0BCE} = {D694771A-A68D-404E-BC7E-A1821B5D0BCE}
-	EndProjectSection
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SecondVally_Project", "Game\SecondVally_Project\SecondVally_Project.vcxproj", "{D522D384-93D4-4757-BB14-4E0CE0474D2D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

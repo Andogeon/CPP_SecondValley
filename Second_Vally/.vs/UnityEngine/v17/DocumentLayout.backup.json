@@ -1,30 +1,14 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\",
+  "WorkspaceRootPath": "D:\\\uD3EC\uD3F4 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\PlayerHair.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|solutionrelative:Game\\ProjectName\\PlayerHair.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\SecondVally_Project\\SecondVally_Project.vcxproj|D:\\\uD3EC\uD3F4 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\Game\\SecondVally_Project\\PlayerHair.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\SecondVally_Project\\SecondVally_Project.vcxproj|solutionrelative:Game\\SecondVally_Project\\PlayerHair.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\PlayerHair.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|solutionrelative:Game\\ProjectName\\PlayerHair.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|solutionrelative:Game\\ProjectName\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\Player.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|solutionrelative:Game\\ProjectName\\Player.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\MainCamera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|solutionrelative:Game\\ProjectName\\MainCamera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\MainCamera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\ProjectName\\ProjectName.vcxproj|solutionrelative:Game\\ProjectName\\MainCamera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\SecondVally_Project\\SecondVally_Project.vcxproj|D:\\\uD3EC\uD3F4 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\Game\\SecondVally_Project\\PlayerHair.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D522D384-93D4-4757-BB14-4E0CE0474D2D}|Game\\SecondVally_Project\\SecondVally_Project.vcxproj|solutionrelative:Game\\SecondVally_Project\\PlayerHair.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -40,74 +24,27 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "PlayerHair.h",
-              "DocumentMoniker": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\PlayerHair.h",
-              "RelativeDocumentMoniker": "Game\\ProjectName\\PlayerHair.h",
-              "ToolTip": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\PlayerHair.h",
-              "RelativeToolTip": "Game\\ProjectName\\PlayerHair.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAIAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\\uD3EC\uD3F4 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\Game\\SecondVally_Project\\PlayerHair.h",
+              "RelativeDocumentMoniker": "Game\\SecondVally_Project\\PlayerHair.h",
+              "ToolTip": "D:\\\uD3EC\uD3F4 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\Game\\SecondVally_Project\\PlayerHair.h",
+              "RelativeToolTip": "Game\\SecondVally_Project\\PlayerHair.h",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACIAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-18T14:34:03.587Z",
+              "WhenOpened": "2026-12-21T17:35:30.515Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "PlayerHair.cpp",
-              "DocumentMoniker": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\PlayerHair.cpp",
-              "RelativeDocumentMoniker": "Game\\ProjectName\\PlayerHair.cpp",
-              "ToolTip": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\PlayerHair.cpp",
-              "RelativeToolTip": "Game\\ProjectName\\PlayerHair.cpp",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAACUAAABNAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\\uD3EC\uD3F4 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\Game\\SecondVally_Project\\PlayerHair.cpp",
+              "RelativeDocumentMoniker": "Game\\SecondVally_Project\\PlayerHair.cpp",
+              "ToolTip": "D:\\\uD3EC\uD3F4 \uBC31\uC5C5 \uD30C\uC77C\\Second_Vally\\Game\\SecondVally_Project\\PlayerHair.cpp",
+              "RelativeToolTip": "Game\\SecondVally_Project\\PlayerHair.cpp",
+              "ViewState": "AgIAAE4AAAAAAAAAAADwv1wAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-18T14:33:28.317Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Player.h",
-              "DocumentMoniker": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\Player.h",
-              "RelativeDocumentMoniker": "Game\\ProjectName\\Player.h",
-              "ToolTip": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\Player.h",
-              "RelativeToolTip": "Game\\ProjectName\\Player.h",
-              "ViewState": "AgIAABIAAAAAAAAAAADwvy4AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-18T14:35:48.924Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Player.cpp",
-              "DocumentMoniker": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\Player.cpp",
-              "RelativeDocumentMoniker": "Game\\ProjectName\\Player.cpp",
-              "ToolTip": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\Player.cpp",
-              "RelativeToolTip": "Game\\ProjectName\\Player.cpp",
-              "ViewState": "AgIAAHgAAAAAAAAAAAAAAJwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-18T14:34:53.071Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "MainCamera.h",
-              "DocumentMoniker": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\MainCamera.h",
-              "RelativeDocumentMoniker": "Game\\ProjectName\\MainCamera.h",
-              "ToolTip": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\MainCamera.h",
-              "RelativeToolTip": "Game\\ProjectName\\MainCamera.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvxYAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-18T14:33:11.145Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MainCamera.cpp",
-              "DocumentMoniker": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\MainCamera.cpp",
-              "RelativeDocumentMoniker": "Game\\ProjectName\\MainCamera.cpp",
-              "ToolTip": "D:\\\uD3EC\uD2B8\uD3F4\uB9AC\uC624\\CPP_SecondValley\\Second_Vally\\Game\\ProjectName\\MainCamera.cpp",
-              "RelativeToolTip": "Game\\ProjectName\\MainCamera.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-18T14:32:31.802Z"
+              "WhenOpened": "2026-12-21T17:33:53.824Z",
+              "EditorCaption": ""
             }
           ]
         }

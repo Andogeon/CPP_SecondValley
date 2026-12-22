@@ -117,11 +117,17 @@ bool Material::LoadResource(const std::filesystem::path& _FilePath, FString& _Er
     return true;
 }
 
-bool Material::Draw(HDC _DC, const RECT& _Destination, double _Rotation) const
+bool Material::Draw(HDC _DC, const RECT& _Destination, double _Rotation, bool _FlipX) const
 {
     const long long Width = static_cast<long long>(_Destination.right) - _Destination.left;
     const long long Height = static_cast<long long>(_Destination.bottom) - _Destination.top;
     if (!_DC || !std::isfinite(_Rotation) || Width <= 0 || Height <= 0 || Width > INT_MAX || Height > INT_MAX) return false;
+    if (__Texture && _FlipX)
+    {
+        const RECT Source = { 0, 0, static_cast<LONG>(__Texture->GetWidth()), static_cast<LONG>(__Texture->GetHeight()) };
+        return __Texture->DrawRegion(_DC, Source, _Destination, _Rotation, __Tint, __Opacity, true,
+            {}, ESpriteRenderMode::GdiPlus, __UseColorKey, __ColorKey);
+    }
     if (__UseColorKey)
         return __Texture && __Texture->DrawTransparent(_DC, _Destination, __ColorKey, __Tint, __Opacity, _Rotation);
     if (__Texture) return __Texture->Draw(_DC, _Destination, __Tint, __Opacity, _Rotation);

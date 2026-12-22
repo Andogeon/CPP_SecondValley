@@ -26,9 +26,11 @@ public:
 	const std::filesystem::path& GetEngineDirectory() const;
 	const std::filesystem::path& GetProjectDirectory() const;
 
+	const FVector& GetTransparencySortAxis() const { return __TransparencySortAxis; }
+
 	std::filesystem::path GetEngineContentDirectory() const;
 	std::filesystem::path GetProjectContentDirectory() const;
-    std::filesystem::path GetProjectModuleFile(const TCHAR* _TargetName) const;
+	std::filesystem::path GetProjectModuleFile(const TCHAR* _TargetName) const;
 
 private:
 	HRESULT ApplyConfiguration(const std::filesystem::path& _RootDirectory,
@@ -39,6 +41,7 @@ private:
 	std::filesystem::path __RootDirectory;
 	std::filesystem::path __EngineDirectory;
 	std::filesystem::path __ProjectDirectory;
-    std::filesystem::path __ProjectModuleName;
+	std::filesystem::path __ProjectModuleName;
 	std::filesystem::path __ProjectContentDirectoryName = TEXT("Content");
+	FVector __TransparencySortAxis = FVector(0.0, 0.0, 1.0);
 };

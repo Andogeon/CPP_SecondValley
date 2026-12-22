@@ -5,6 +5,7 @@
 
 #include <memory>
 #include <unordered_map>
+#include <string>
 
 class ENGINE_API LevelEngineSystem : public TEngineSystem<LevelEngineSystem>
 {
@@ -12,6 +13,12 @@ class ENGINE_API LevelEngineSystem : public TEngineSystem<LevelEngineSystem>
 	friend class EventEngineSystem;
 
 public:
+	bool BeginEditorPlay(std::string& _Error);
+	void EndEditorPlay();
+	bool IsEditorPlaying() const { return __bEditorPlaying; }
+	bool SetEditorPaused(bool _Paused);
+	bool IsEditorPaused() const { return __bEditorPlaying && __bEditorPaused; }
+
 	virtual HRESULT Initialize() override;
 	virtual void Deinitialize() override;
 
@@ -20,13 +27,13 @@ public:
 	virtual void Render() override;
 
 	ULevel* CreateLevel(const FName& _LevelName);
-	ULevel* CreateLevel(const TCHAR* _LevelName);		
-	
+	ULevel* CreateLevel(const TCHAR* _LevelName);
+
 	ULevel* CreateLevel(const FName& _LevelName, ULevel::FRuntimeObjectLoader _Loader);
 	ULevel* CreateLevel(const TCHAR* _LevelName, ULevel::FRuntimeObjectLoader _Loader);
-	
+
 	bool RegisterLevel(std::unique_ptr<ULevel> _Level);
-	
+
 	bool RemoveLevel(const FName& _LevelName);
 	bool RemoveLevel(const TCHAR* _LevelName);
 
@@ -45,4 +52,8 @@ private:
 private:
 	std::unordered_map<FName, std::unique_ptr<ULevel>> __Levels;
 	ULevel* __CurrentLevel = nullptr;
+	std::unordered_map<FName, std::unique_ptr<ULevel>> __EditorLevels;
+	ULevel* __EditorCurrentLevel = nullptr;
+	bool __bEditorPlaying = false;
+	bool __bEditorPaused = false;
 };

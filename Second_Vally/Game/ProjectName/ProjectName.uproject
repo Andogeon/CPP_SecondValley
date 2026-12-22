@@ -1,8 +1,0 @@
-{
-    "FileVersion": 1,
-    "ProjectName": "ProjectName",
-    "EngineAssociation": "UnityEngine",
-    "RootDirectory": "../..",
-    "EngineDirectory": "../../Engine",
-    "ContentDirectory": "Content"
-}

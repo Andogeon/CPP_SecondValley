@@ -136,11 +136,13 @@
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(SolutionDir)Engine\ThirdParty\ImGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ImportLibrary>$(IntDir)$(TargetName).lib</ImportLibrary>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -162,12 +164,28 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_dx11.h" />
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_win32.h" />
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imconfig.h" />
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imgui.h" />
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imgui_internal.h" />
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imstb_rectpack.h" />
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imstb_textedit.h" />
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imstb_truetype.h" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="ImGuiHost.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui.cpp" />
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui_draw.cpp" />
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui_tables.cpp" />
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui_widgets.cpp" />
+    <ClCompile Include="ImGuiHost.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -180,12 +198,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\Engine\UE\UE.vcxproj">
       <Project>{d694771a-a68d-404e-bc7e-a1821b5d0bce}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\ProjectName\ProjectName.vcxproj">
-      <LinkLibraryDependencies>false</LinkLibraryDependencies>
-      <AdditionalProperties>GameModuleTarget=Editor</AdditionalProperties>
-      <Private>false</Private>
-      <Project>{d522d384-93d4-4757-bb14-4e0ce0474d2d}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

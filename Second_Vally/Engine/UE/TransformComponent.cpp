@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "TransformComponent.h"
+#include "PlayCloneContext.h"
 
 #include <cmath>
 
@@ -39,4 +40,18 @@ void UTransformComponent::SetScale2D(const FVector2D& _Scale)
 void UTransformComponent::SetRotationZ(double _Degrees)
 {
     SetRotation(FVector(__Rotation.X, __Rotation.Y, _Degrees));
+}
+
+std::unique_ptr<UActorComponent> UTransformComponent::CreatePlayInstance() const
+{
+    return std::make_unique<UTransformComponent>();
+}
+
+void UTransformComponent::CopyPlayStateTo(UActorComponent& _Target, FPlayCloneContext& _Context) const
+{
+    UActorComponent::CopyPlayStateTo(_Target, _Context);
+    auto& Target = dynamic_cast<UTransformComponent&>(_Target);
+    Target.__Position = __Position;
+    Target.__Scale = __Scale;
+    Target.__Rotation = __Rotation;
 }

@@ -1,20 +1,20 @@
 #pragma once
 
 #if defined(_MSC_VER)
-    #if defined(UE_EXPORTS)
-        #define UE_MODULE_API __declspec(dllexport)
-    #else
-        #define UE_MODULE_API __declspec(dllimport)
-    #endif
-
-    #if defined(PROJECT_EXPORTS)
-        #define PROJECT_API __declspec(dllexport)
-    #else
-        #define PROJECT_API __declspec(dllimport)
-    #endif
+#if defined(UE_EXPORTS)
+#define UE_MODULE_API __declspec(dllexport)
 #else
-    #define UE_MODULE_API
-    #define PROJECT_API
+#define UE_MODULE_API __declspec(dllimport)
+#endif
+
+#if defined(PROJECT_EXPORTS)
+#define PROJECT_API __declspec(dllexport)
+#else
+#define PROJECT_API __declspec(dllimport)
+#endif
+#else
+#define UE_MODULE_API
+#define PROJECT_API
 #endif
 
 #ifndef CORE_API
@@ -63,6 +63,19 @@ using TCHAR = wchar_t;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 #define DECLARE_SINGLETON(_UserDefineDataType)      friend class TSingleton<_UserDefineDataType>;   \
                                                     private:                                        \
                                                         _UserDefineDataType() = default;
@@ -79,22 +92,24 @@ using TCHAR = wchar_t;
 #define KEY_NONE(_Key)          KEY_CONFIRM(_Key, EKeyState::None)
 
 /*
-	#define KEY_PRESSED(_Key)   InputEngineSystem::GetInstance()->IsKeyPressed(_Key)
-	#define KEY_REPEAT(_Key)    InputEngineSystem::GetInstance()->IsKeyRepeat(_Key)
-	#define KEY_RELEASED(_Key)  InputEngineSystem::GetInstance()->IsKeyReleased(_Key)
+    #define KEY_PRESSED(_Key)   InputEngineSystem::GetInstance()->IsKeyPressed(_Key)
+    #define KEY_REPEAT(_Key)    InputEngineSystem::GetInstance()->IsKeyRepeat(_Key)
+    #define KEY_RELEASED(_Key)  InputEngineSystem::GetInstance()->IsKeyReleased(_Key)
 */
 
 #ifdef _MSC_VER
-    #define FORCEINLINE __forceinline
+#define FORCEINLINE __forceinline
 #elif defined(__GNUC__) || defined(__clang__)
-    #define FORCEINLINE __attribute__((always_inline)) inline
+#define FORCEINLINE __attribute__((always_inline)) inline
 #else
-    #define FORCEINLINE inline
+#define FORCEINLINE inline
 #endif
 
 #define Super       __super
 
 #define ABSTRACT    abstract
+
+#define DECLARE_DUPLICATE(Type) virtual Type* Duplicate() const override { return new Type(*this); }
 
 #ifndef check
 #define check(Expression) assert(Expression)
@@ -115,6 +130,7 @@ using TCHAR = wchar_t;
 #ifndef ensureMsgf
 #define ensureMsgf(Expression, Format, ...) (!!(Expression))
 #endif
+
 
 
 #pragma warning(disable: 4275)

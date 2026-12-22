@@ -16,6 +16,15 @@
     <Filter Include="IMGUI">
       <UniqueIdentifier>{a1458c6d-57d2-4e99-bd24-86176c63d0a9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="IMGUI\Device">
+      <UniqueIdentifier>{7f9cc513-6475-4017-b7bd-481ceafb3bce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IMGUI\Device\Backends">
+      <UniqueIdentifier>{5085212d-fdf1-4a08-88ca-2504e414bba1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IMGUI\Host">
+      <UniqueIdentifier>{787b4c6a-3d3e-4e77-b0e8-6f0ee86520d0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -29,6 +38,33 @@
     </ClInclude>
     <ClInclude Include="Editor.h">
       <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imconfig.h">
+      <Filter>IMGUI\Device</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imgui.h">
+      <Filter>IMGUI\Device</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imgui_internal.h">
+      <Filter>IMGUI\Device</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imstb_rectpack.h">
+      <Filter>IMGUI\Device</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imstb_textedit.h">
+      <Filter>IMGUI\Device</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\imstb_truetype.h">
+      <Filter>IMGUI\Device</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_dx11.h">
+      <Filter>IMGUI\Device\Backends</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_win32.h">
+      <Filter>IMGUI\Device\Backends</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGuiHost.h">
+      <Filter>IMGUI\Host</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -47,6 +83,27 @@
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui.cpp">
+      <Filter>IMGUI\Device</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui_draw.cpp">
+      <Filter>IMGUI\Device</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui_tables.cpp">
+      <Filter>IMGUI\Device</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\imgui_widgets.cpp">
+      <Filter>IMGUI\Device</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_dx11.cpp">
+      <Filter>IMGUI\Device\Backends</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Engine\ThirdParty\ImGui\backends\imgui_impl_win32.cpp">
+      <Filter>IMGUI\Device\Backends</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGuiHost.cpp">
+      <Filter>IMGUI\Host</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

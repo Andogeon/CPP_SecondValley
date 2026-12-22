@@ -166,6 +166,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="AppTimeEngineSystem.h" />
+    <ClInclude Include="GamePresentation.h" />
+    <ClInclude Include="GamePresentationSurface.h" />
+    <ClInclude Include="GameText.h" />
     <ClInclude Include="InputEngineSystem.h" />
     <ClInclude Include="Actor.h" />
     <ClInclude Include="ActorComponent.h" />
@@ -186,6 +189,8 @@
     <ClInclude Include="Object.inl" />
     <ClInclude Include="Pawn.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="PlayCloneContext.h" />
+    <ClInclude Include="Prefab.h" />
     <ClInclude Include="Renderable.h" />
     <ClInclude Include="T_Singleton.h" />
     <ClInclude Include="T_RAIIPattern_ThreadGuard.h" />
@@ -234,6 +239,9 @@
     <ClInclude Include="Math\VectorRegister.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="GameText.cpp" />
+    <ClCompile Include="PlayCloneContext.cpp" />
+    <ClCompile Include="Prefab.cpp" />
     <ClCompile Include="Renderable.cpp" />
     <ClCompile Include="AppTimeEngineSystem.cpp" />
     <ClCompile Include="InputEngineSystem.cpp" />
