@@ -1,8 +1,11 @@
 #pragma once
 
-enum eITEMPARTS
+enum eItemParts
 {
-	SHIRT
+	SHIRT,
+	PANT,
+	HAT,
+	ACCESS
 };
 
 #include "AnimationPart.h"
@@ -24,9 +27,9 @@ public:
 	virtual void Play(std::string _PlayName) override;
 
 private:
-	void		 LoadShirtAnimation();
+	void		 LoadBodyItemsAnimation();
 
 private:
-	std::array<std::unique_ptr<AAnimationPart>, 3> __ItemParts;
+	std::array<std::unique_ptr<AAnimationPart>, 4> __ItemParts;
 };
 

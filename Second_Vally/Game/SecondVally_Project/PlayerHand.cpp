@@ -12,7 +12,7 @@ APlayerHand::APlayerHand(ACharacter* _Character)
 	:AAnimationPart(_Character)
 {
 	__PartRenderer->SetPixelScale(4.5f);
-	__PartRenderer->SetSortingOrder(7);
+	__PartRenderer->SetSortingOrder(8);
 	__PartRenderer->SetWorldOffset(FVector2D(0.0f, -8.5f));
 }
 

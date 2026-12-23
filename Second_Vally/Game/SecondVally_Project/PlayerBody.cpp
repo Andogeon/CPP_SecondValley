@@ -8,6 +8,9 @@
 #include "UE/Sprite.h"
 
 #include "PlayerShirt.h"
+#include "PlayerPants.h"
+#include "PlayerHat.h"
+#include "PlayerAcce.h"
 
 APlayerBody::APlayerBody(ACharacter* _Character)
 	:AAnimationPart(_Character)
@@ -29,7 +32,7 @@ void APlayerBody::LoadAnimation(std::shared_ptr<class Texture> _Texture)
 	{
 		int _iIndex = i <= 1 ? i : i - 1;
 
-		Grid.FrameCount = 1, Grid.FPS = 7;
+		Grid.FrameCount = 1, Grid.FPS = 1;
 		auto _IdleClip = __AnimationCreator.CreateRowAnimationCilp(_Texture, Grid, FVector2D(0.5f, 0.5f), _iIndex, _szDirection[i] == 'L');
 		__PartAnimator->AddClip(std::string(1, _szDirection[i]) + "_IDLE", _IdleClip);
 	}
@@ -70,12 +73,12 @@ void APlayerBody::LoadAnimation(std::shared_ptr<class Texture> _Texture)
 		__PartAnimator->AddClip(std::string(1, _szDirection[i]) + "_RUN", _RunAniClip);
 	}
 
-	LoadShirtAnimation();
+	LoadBodyItemsAnimation();
 }
 
 void APlayerBody::Tick_Part(float _DetlaTime)
 {
-	for (auto i = 0; i < 1; ++i)
+	for (auto i = 0; i < ARRAY_LENGTH(__ItemParts); ++i)
 		__ItemParts[i]->Tick_Part(_DetlaTime);
 }
 
@@ -86,14 +89,24 @@ void APlayerBody::Play(std::string _PlayName)
 
 	__PartAnimator->Play(_PlayName);
 
-	for (auto i = 0; i < 1; ++i)
+	for (auto i = 0; i < ARRAY_LENGTH(__ItemParts); ++i)
 		__ItemParts[i]->Play(_PlayName);
 }
 
-void APlayerBody::LoadShirtAnimation()
+void APlayerBody::LoadBodyItemsAnimation()
 {
 	auto _ShirtTexture = ResourceEngineSystem::GetInstance()->LoadTexture(TEXT("Num/Characters/Farmer/shirts"));
+	auto _PantTexture = ResourceEngineSystem::GetInstance()->LoadTexture(TEXT("Num/Characters/Farmer/pants"));
+	auto _HatTexture = ResourceEngineSystem::GetInstance()->LoadTexture(TEXT("Num/Characters/Farmer/hats"));
+	auto _AccessoriesTexture = ResourceEngineSystem::GetInstance()->LoadTexture(TEXT("Num/Characters/Farmer/accessories"));
 
-	__ItemParts[eITEMPARTS::SHIRT] = std::make_unique<APlayerShirt>(__Owner, this);
-	__ItemParts[eITEMPARTS::SHIRT]->LoadAnimation(_ShirtTexture);
+	__ItemParts[eItemParts::SHIRT] = std::make_unique<APlayerShirt>(__Owner, this);
+	__ItemParts[eItemParts::HAT] = std::make_unique<APlayerHat>(__Owner, this);
+	__ItemParts[eItemParts::PANT] = std::make_unique<APlayerPants>(__Owner, this);
+	__ItemParts[eItemParts::ACCESS] = std::make_unique<APlayerAcce>(__Owner, this);
+	
+	__ItemParts[eItemParts::SHIRT]->LoadAnimation(_ShirtTexture);
+	__ItemParts[eItemParts::PANT]->LoadAnimation(_PantTexture);
+	__ItemParts[eItemParts::HAT]->LoadAnimation(_HatTexture);
+	__ItemParts[eItemParts::ACCESS]->LoadAnimation(_AccessoriesTexture);
 }

@@ -168,9 +168,12 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerAcce.h" />
     <ClInclude Include="PlayerBody.h" />
     <ClInclude Include="PlayerHair.h" />
     <ClInclude Include="PlayerHand.h" />
+    <ClInclude Include="PlayerHat.h" />
+    <ClInclude Include="PlayerPants.h" />
     <ClInclude Include="PlayerShirt.h" />
     <ClInclude Include="ProjectName.h" />
     <ClInclude Include="Struct.h" />
@@ -188,9 +191,12 @@
     </ClCompile>
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerAcce.cpp" />
     <ClCompile Include="PlayerBody.cpp" />
     <ClCompile Include="PlayerHair.cpp" />
     <ClCompile Include="PlayerHand.cpp" />
+    <ClCompile Include="PlayerHat.cpp" />
+    <ClCompile Include="PlayerPants.cpp" />
     <ClCompile Include="PlayerShirt.cpp" />
     <ClCompile Include="ProjectName.cpp" />
   </ItemGroup>

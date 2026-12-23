@@ -1,8 +1,8 @@
 #pragma once
 
-enum eSHIRTTYPE
+enum eShirtType
 {
-	DEFAULT,
+	SHIRT_DEFAULT,
 	SHIRT_COUNT
 };
 
@@ -23,11 +23,11 @@ public:
 	virtual void	Play(std::string _PlayName) override;
 
 private:
-	std::string		GetStringShirtType(eSHIRTTYPE _eShirType);
+	std::string		GetStringShirtType(eShirtType _eShirType);
 
 private:
 	float			__AnimationSpeed = 7.0f;
-	eSHIRTTYPE		__eShirtType = eSHIRTTYPE::DEFAULT;
+	eShirtType		__eShirtType = eShirtType::SHIRT_DEFAULT;
 
 private:
 	class AAnimationPart* __PlayerBody = nullptr;

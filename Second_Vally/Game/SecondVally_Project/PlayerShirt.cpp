@@ -12,14 +12,14 @@ APlayerShirt::APlayerShirt(ACharacter* _Character, AAnimationPart* _PlayerBody)
 	:AAnimationPart(_Character), __PlayerBody(_PlayerBody)
 {
 	__PartRenderer->SetPixelScale(4.5f);
-	__PartRenderer->SetSortingOrder(6);
+	__PartRenderer->SetSortingOrder(7);
 }
 
 void APlayerShirt::LoadAnimation(std::shared_ptr<class Texture> _Texture)
 {
 	const char _szDirection[] = { 'D', 'R', 'L', 'U' };
 
-	for (auto i = 0; i < eSHIRTTYPE::SHIRT_COUNT; ++i)
+	for (auto i = 0; i < eShirtType::SHIRT_COUNT; ++i)
 	{
 		std::vector<FAnimationKeyframe> _AniKeyFrames;
 		_AniKeyFrames.clear();
@@ -43,7 +43,7 @@ void APlayerShirt::LoadAnimation(std::shared_ptr<class Texture> _Texture)
 
 			_AniKeyFrames.push_back(_AniKeyFrame);
 
-			std::string _ClipName = GetStringShirtType(static_cast<eSHIRTTYPE>(i)) + std::string(1, _szDirection[j]);
+			std::string _ClipName = GetStringShirtType(static_cast<eShirtType>(i)) + std::string(1, _szDirection[j]);
 			__PartAnimator->AddClip(_ClipName, AnimationClip::Create(_AniKeyFrames));
 			_AniKeyFrames.clear();
 		}
@@ -99,13 +99,13 @@ void APlayerShirt::Play(std::string _PlayName)
 	__PartAnimator->Play(_AniPlayName);
 }
 
-std::string APlayerShirt::GetStringShirtType(eSHIRTTYPE _eShirType)
+std::string APlayerShirt::GetStringShirtType(eShirtType _eShirType)
 {
 	std::string _stdShirtName;
 
 	switch (_eShirType)
 	{
-	case eSHIRTTYPE::DEFAULT:
+	case eShirtType::SHIRT_DEFAULT:
 		_stdShirtName = std::string("DEFAULT_");
 		break;
 	}

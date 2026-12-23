@@ -65,8 +65,20 @@
     <Filter Include="SecondVally\Animation\Animation Creator">
       <UniqueIdentifier>{882361f5-83d2-4b77-bcf9-791735874d69}</UniqueIdentifier>
     </Filter>
-    <Filter Include="SecondVally\Actor\Player\Shirt">
+    <Filter Include="SecondVally\Actor\Player\Items">
+      <UniqueIdentifier>{07af07c1-01c8-4095-8a8e-572a3fce7a46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player\Items\Hat">
+      <UniqueIdentifier>{8a5b2369-4d33-4a5b-9d71-1a7f65a6bdf3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player\Items\Pants">
+      <UniqueIdentifier>{0b152d76-56f5-4217-ae3d-0c3da62cbb3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player\Items\Shirt">
       <UniqueIdentifier>{b3868629-60d4-4e1d-abf7-742241f78aca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SecondVally\Actor\Player\Items\Accessories">
+      <UniqueIdentifier>{ccf5bf3e-65fa-42d2-a0e8-0e1f5410d192}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -113,7 +125,16 @@
       <Filter>SecondVally\Animation\Animation Creator</Filter>
     </ClInclude>
     <ClInclude Include="PlayerShirt.h">
-      <Filter>SecondVally\Actor\Player\Shirt</Filter>
+      <Filter>SecondVally\Actor\Player\Items\Shirt</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerPants.h">
+      <Filter>SecondVally\Actor\Player\Items\Pants</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerHat.h">
+      <Filter>SecondVally\Actor\Player\Items\Hat</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerAcce.h">
+      <Filter>SecondVally\Actor\Player\Items\Accessories</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -151,7 +172,16 @@
       <Filter>SecondVally\Animation\Animation Creator</Filter>
     </ClCompile>
     <ClCompile Include="PlayerShirt.cpp">
-      <Filter>SecondVally\Actor\Player\Shirt</Filter>
+      <Filter>SecondVally\Actor\Player\Items\Shirt</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerPants.cpp">
+      <Filter>SecondVally\Actor\Player\Items\Pants</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerHat.cpp">
+      <Filter>SecondVally\Actor\Player\Items\Hat</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerAcce.cpp">
+      <Filter>SecondVally\Actor\Player\Items\Accessories</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
